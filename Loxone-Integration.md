@@ -51,3 +51,13 @@ Die Befehlserkennung folgt dem Muster: `hue.<dein_name>.<typ> \v`
 | **Taster** | `hue.taster.button \v` | `initial_press`, `short_release`, `long_press` |
 | **Drehring** | `hue.dial.rotary \v` | Relative Schritte (z.B. `15` oder `-20`) |
 
+### 🔄 Status-Rückmeldung für Lichter (Sync)
+
+Wenn du im Dashboard die Option **"Loxone Sync"** für eine Lampe aktiviert hast, sendet die Bridge bei jeder Änderung ein UDP-Paket.
+
+Das ist besonders nützlich für den Baustein **"EIB Taster"** oder **"Schalter"**, damit die Visualisierung in der Loxone App korrekt bleibt, auch wenn das Licht extern (z.B. via Siri/Alexa) geschaltet wurde.
+
+**Einrichtung:**
+1.  Erstelle einen **Virtuellen UDP Eingangsbefehl**.
+2.  Befehlserkennung: `hue.<dein_licht_name>.on \v`
+3.  Verbinde diesen Eingang mit dem Eingang **Stat** (Status) deines Schalter-Bausteins.

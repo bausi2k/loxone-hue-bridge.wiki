@@ -27,3 +27,7 @@ Die Namen `all` und `alles` sind reserviert. Du musst sie **nicht** mappen.
 Ein Befehl an `/all/0` schaltet automatisch alle gemappten Lichter aus.
 
 * **Tipp:** Die Bridge schaltet die Lichter mit einer Verzögerung von 100ms nacheinander aus. Das schützt das Stromnetz und die Bridge vor Überlastung ("Popcorn-Effekt").
+
+* **Loxone Sync (Checkbox):**
+    Standardmäßig sendet die Bridge keine Status-Updates für Lichter an Loxone, um das Netzwerk nicht zu fluten.
+    Wenn du möchtest, dass Loxone mitbekommt, wenn eine Lampe per Hue-App oder Sprachsteuerung geschaltet wird (für die Visualisierung), aktiviere diese Checkbox.
