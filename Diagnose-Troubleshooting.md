@@ -6,7 +6,16 @@ Hier siehst du den Gesundheitsstatus deines Zigbee-Netzwerks.
 
 * **Grüner Punkt:** Alles OK.
 * **Roter Punkt:** Verbindung zur Lampe verloren (Stromlos?) oder Batterie kritisch.
-* **Sortierung:** Geräte mit Problemen oder niedrigem Batteriestand (≤ 20%) werden automatisch ganz oben angezeigt.
+* **Intelligente Sortierung:** Die Liste sortiert automatisch nach Dringlichkeit:
+    1.  Verbindungsfehler (Disconnected)
+    2.  Niedriger Batteriestand (0% aufsteigend)
+    3.  Alphabetisch
+
+## Stabilitäts-Features 🛡️
+Die Bridge arbeitet im Hintergrund mit zwei Mechanismen für maximale Stabilität:
+
+1.  **Watchdog:** Überwacht den Datenstrom von der Hue Bridge. Werden länger als 60 Sekunden keine Daten (auch keine Heartbeats) empfangen, wird die Verbindung automatisch neu aufgebaut. Dies verhindert "Zombie-Verbindungen".
+2.  **Smart Queue:** Befehle an Lampen werden intelligent eingereiht und gedrosselt (konfigurierbar), um den Fehler "429 Too Many Requests" der Hue Bridge zu vermeiden.
 
 ## Debug Modus 🐛
 Im Tab **⚙️ System** kannst du den **Debug Modus** zur Laufzeit aktivieren.
@@ -19,8 +28,4 @@ Danach siehst du im Log-Fenster (unten) detaillierte Informationen:
 ### "Lichter reagieren verzögert / Popcorn-Effekt"
 Die Bridge nutzt eine **Smart Queue**. Wenn du viele Befehle gleichzeitig sendest (z.B. "Alles Aus" ohne den `/all` Befehl zu nutzen), werden diese gepuffert, um die Hue Bridge nicht zu überlasten.
 * **Lösung:** Nutze für Szenen den Befehl `/all/0` oder gruppiere Lampen in der Hue App zu einer Zone und mappe diese Zone.
-
-### "429 HUE RATE LIMIT" im Log
-Du sendest zu viele Befehle zu schnell an die Hue Bridge.
-* Die loxHueBridge fängt dies ab und bremst automatisch kurz.
-* Überprüfe deine Loxone Programmierung (sendet ein Baustein vielleicht in einer Endlosschleife?).
+* **Tipp:** Du kannst die Drosselung ("Throttle") im System-Tab verringern (z.B. auf 50ms), wenn deine Hue Bridge stabil läuft.
