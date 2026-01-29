@@ -47,12 +47,3 @@ Hier kannst du deine Installation sichern und verwalten:
 
 ### 💡 Der "Alles" Befehl
 Die Namen `all` und `alles` sind reserviert. Ein Befehl an `/all/0` schaltet automatisch alle gemappten Lichter aus (mit 100ms Verzögerung pro Lampe, um das Netzteil zu schonen).
-
-```
-
----
-
-### 4. `Loxone-Integration.md` (Export Button Position)
-
-*Änderungen:* Der Export-Button ist in V2 auf der Hauptseite rechts oben ("Aktiv"), nicht mehr im System-Tab versteckt.
-
