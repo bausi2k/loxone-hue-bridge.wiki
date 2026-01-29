@@ -4,11 +4,12 @@ Du hast zwei Möglichkeiten: Den komfortablen Import (empfohlen) oder die manuel
 
 ## Variante A: Smart Import (Empfohlen) 🏆
 
-1.  Gehe im Web-Dashboard auf den Tab **⚙️ System**.
-2.  Klicke bei "Aktive Verbindungen" auf **"Auswählen / Exportieren"**.
-3.  Wähle die gewünschten Geräte aus (oder alle).
-4.  Klicke auf **"📥 XML"**.
-    * Wiederhole das für Lichter (erzeugt `lox_outputs.xml`) und Sensoren (erzeugt `lox_inputs.xml`).
+1.  Öffne das **Dashboard** (Hauptansicht).
+2.  Klicke rechts oben bei der Liste "Aktiv" auf den Button **"📥 XML Exportieren"**.
+3.  Wähle im Popup die gewünschten Geräte aus (oder "Alles markieren").
+4.  Klicke auf **"Exportieren"**.
+    * Bist du im Tab **💡 Lichter**, erhältst du `lox_outputs.xml`.
+    * Bist du im Tab **📡 Sensoren** oder **🔘 Schalter**, erhältst du `lox_inputs.xml`.
 
 **In Loxone Config:**
 1.  Gehe zum Reiter **Miniserver** -> **Gerätevorlagen** -> **Vorlage importieren**.
@@ -24,16 +25,13 @@ Adresse: `http://<IP-DER-BRIDGE>:8555`
 
 | Befehl | Syntax | Beschreibung |
 |---|---|---|
-| Ein/Aus | `/name/1` bzw. `/name/0` | Schaltet hart (0ms Transition bei reinem Schaltbefehl). |
+| Ein/Aus | `/name/1` bzw. `/name/0` | Schaltet hart. |
 | Dimmen | `/name/<v>` | Werte 2-100%. |
 | Warmweiß | `/name/<v>` | Nutzt Loxone Smart Actuator Logik (z.B. `201002700`). |
 | Farbe | `/name/<v>` | Nutzt Loxone RGB Logik. |
 
 **⚠️ WICHTIG: Analogmerker verwenden!**
-Verbinde den Ausgang deines Lichtbausteins **immer** zuerst mit einem **Analogmerker** und diesen dann mit dem Virtuellen Ausgangsbefehl. Loxone sendet bei direkter Verbindung oft unsaubere Impuls-Werte, die zu Fehlfunktionen führen können.
-
-**⚠️ WICHTIG: Lumitech verwenden!**
-Wenn du Lampen hast, die RGB **und** Warmweiß können, stelle den Ausgangstyp am Lichtbaustein auf **"Lumitech"**. Vermeide "RGB", da Loxone sonst versucht, Weiß aus Farben zu mischen (schlechtes Licht). Die Bridge erkennt Lumitech automatisch.
+Verbinde den Ausgang deines Lichtbausteins **immer** zuerst mit einem **Analogmerker** und diesen dann mit dem Virtuellen Ausgangsbefehl.
 
 ---
 
@@ -45,19 +43,16 @@ Die Befehlserkennung folgt dem Muster: `hue.<dein_name>.<typ> \v`
 | Typ | Befehl | Werte |
 |---|---|---|
 | **Bewegung** | `hue.flur.motion \v` | 1 (Bewegung), 0 (Keine) |
+| **Kontakt** | `hue.tuer.contact \v` | 1 (Offen), 0 (Zu) |
 | **Helligkeit** | `hue.flur.lux \v` | Lux-Wert |
 | **Temperatur** | `hue.flur.temp \v` | Grad Celsius |
-| **Batterie** | `hue.flur.bat \v` | 0-100% |
-| **Taster** | `hue.taster.button \v` | `initial_press`, `short_release`, `long_press` |
-| **Drehring** | `hue.dial.rotary \v` | Relative Schritte (z.B. `15` oder `-20`) |
+| **Taster** | `hue.taster.button \v` | `short_release`, `long_press` |
 
-### 🔄 Status-Rückmeldung für Lichter (Sync)
+```
 
-Wenn du im Dashboard die Option **"Loxone Sync"** für eine Lampe aktiviert hast, sendet die Bridge bei jeder Änderung ein UDP-Paket.
+---
 
-Das ist besonders nützlich für den Baustein **"EIB Taster"** oder **"Schalter"**, damit die Visualisierung in der Loxone App korrekt bleibt, auch wenn das Licht extern (z.B. via Siri/Alexa) geschaltet wurde.
+### 5. `Diagnose-Troubleshooting.md` (Logs Update)
 
-**Einrichtung:**
-1.  Erstelle einen **Virtuellen UDP Eingangsbefehl**.
-2.  Befehlserkennung: `hue.<dein_licht_name>.on \v`
-3.  Verbinde diesen Eingang mit dem Eingang **Stat** (Status) deines Schalter-Bausteins.
+*Änderungen:* Hinweis auf die neue Log-Suche und SQLite.
+

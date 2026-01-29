@@ -1,4 +1,4 @@
-# Installation via Docker
+# Installation
 
 Die Bridge wird als Docker-Container bereitgestellt. Das ist der sicherste und einfachste Weg.
 
@@ -7,10 +7,12 @@ Die Bridge wird als Docker-Container bereitgestellt. Das ist der sicherste und e
 * Eine Philips Hue Bridge (eckiges Modell V2).
 * Einen Loxone Miniserver.
 
-## Schritt 1: Ordner erstellen
+## Variante A: Docker (Empfohlen) 🐳
+
+### Schritt 1: Ordner erstellen
 Erstelle auf deinem Server einen Ordner, z.B. `loxhuebridge`.
 
-## Schritt 2: docker-compose.yml
+### Schritt 2: docker-compose.yml
 Erstelle in diesem Ordner eine Datei `docker-compose.yml` mit folgendem Inhalt:
 
 ```yaml
@@ -24,33 +26,40 @@ services:
     environment:
       - TZ=Europe/Vienna
     volumes:
-      # Hier werden deine Einstellungen gespeichert
+      # Hier werden deine Einstellungen und die Datenbank gespeichert
       - ./data:/app/data
-````
 
-## Schritt 3: Starten
+```
+
+### Schritt 3: Starten
 
 Führe im Terminal in diesem Ordner aus:
 
 ```bash
 docker compose up -d
+
 ```
 
------
+---
+
+## Variante B: Manuelle Installation (Experten) 🤓
+
+Falls du kein Docker nutzen möchtest, benötigst du zwingend **Node.js 24 (LTS)** oder neuer, da wir das native SQLite-Modul nutzen.
+
+```bash
+git clone [https://github.com/bausi2k/loxhuebridge.git](https://github.com/bausi2k/loxhuebridge.git)
+cd loxhuebridge
+npm install
+node server.js
+
+```
+
+---
 
 ## 💻 Spezialfall: Mac & Windows (Docker Desktop)
 
-Der oben genannte `network_mode: "host"` funktioniert unter macOS und Windows Docker Desktop oft nicht korrekt (Container ist unter localhost nicht erreichbar).
+Der `network_mode: "host"` funktioniert unter macOS und Windows Docker Desktop oft nicht korrekt.
 
 **Lösung für lokale Tests:**
-Erstelle zusätzlich eine Datei `docker-compose.override.yml`:
+Nutze `ports: - "8555:8555"` statt `network_mode: "host"`. Beachte, dass UDP-Rückmeldungen an Loxone in diesem Modus durch Firewalls blockiert sein könnten. Für den **Produktivbetrieb** empfehlen wir Linux/Raspberry Pi.
 
-```yaml
-services:
-  loxhuebridge:
-    network_mode: "bridge"
-    ports:
-      - "8555:8555"
-```
-
-Startet dann neu mit `docker compose up -d`. Beachte, dass UDP-Rückmeldungen an Loxone in diesem Modus durch Firewalls blockiert sein könnten. Für den **Produktivbetrieb** empfehlen wir Linux/Raspberry Pi.

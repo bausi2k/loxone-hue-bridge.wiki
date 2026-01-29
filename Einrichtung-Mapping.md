@@ -1,6 +1,7 @@
+
 # Einrichtung & Mapping
 
-Nach dem Start des Containers ist die Bridge unter `http://<IP-DES-SERVERS>:8555` erreichbar.
+Nach dem Start ist die Bridge unter `http://<IP-DES-SERVERS>:8555` erreichbar.
 
 ## 1. Der Setup Wizard
 Beim ersten Aufruf begrüßt dich der Assistent:
@@ -17,38 +18,41 @@ Hier verknüpfst du deine Loxone-Logik mit den Hue-Geräten.
 3.  Klicke auf **Speichern**.
 
 ### Tabs & Funktionen
-* **💡 Lichter:** Hier mappst du Lampen oder Gruppen.
-    * **Übersicht:** Die Liste ist unterteilt in **Eingeschaltet** 💡 und **Ausgeschaltet** 🌑.
-    * **Live-Info:** Ein Klick auf das **Info-Icon (ℹ️)** zeigt dir Live-Daten (Kelvin, Hex, Helligkeit) zum Debuggen.
-* **📡 Sensoren:** Hier mappst du Bewegungsmelder, Temperatursensoren oder Helligkeitssensoren.
-* **🔘 Schalter:** Hier mappst du Dimmschalter oder Tap Dials.
-* **⚙️ System:** Konfiguration von Loxone, MQTT und Server-Settings.
+* **💡 Lichter:** Übersicht aller Lampen. 
+    * *Gruppierung:* Eingeschaltet 💡 / Ausgeschaltet 🌑.
+    * *Sync:* Aktiviere die Checkbox **Sync**, wenn Statusänderungen (z.B. durch Alexa) aktiv an Loxone gemeldet werden sollen.
+* **📡 Sensoren:** Übersicht deiner Sensoren.
+    * *Gruppierung:* 🚪 Türkontakte / 🏃 Bewegungsmelder / 📡 Sonstige.
+* **🔘 Schalter:** Übersicht deiner Taster und Dimmer.
+* **⚙️ System:** Einstellungen, Backup & Logs.
+* **🩺 Diagnose:** Zigbee-Verbindungsstatus und Batteriewarnungen.
 
 ---
 
-## 3. System Einstellungen (Tab ⚙️)
+## 3. System & Wartung (Tab ⚙️)
 
-Hier kannst du grundlegende Parameter der Bridge ändern:
+### Wartung & Backup (Neu in V2.0)
+Hier kannst du deine Installation sichern und verwalten:
+* **📜 Logs herunterladen:** Lädt das Systemprotokoll als Textdatei (letzte 10.000 Einträge).
+* **🔄 Server Neustart:** Startet den Prozess sauber neu.
+* **💾 Backup erstellen:** Lädt eine JSON-Datei herunter, die deine Config und alle Mappings enthält.
+* **📂 Backup wiederherstellen:** Spielt ein Backup ein (überschreibt aktuelle Einstellungen).
 
-### Loxone Einstellungen
-* **IP & Port:** Zieladresse für UDP-Pakete.
+### Einstellungen
 * **Übergangszeit (Fade):** Standard-Dauer für Lichtübergänge (Standard: 400ms).
-* **Befehls-Drosselung (Queue):**
-    * Hier stellst du ein, wie viel Zeit *mindestens* zwischen zwei Befehlen an die Hue Bridge vergehen soll (Standard: 100ms).
-    * Erhöhe diesen Wert, wenn du Fehlermeldungen (429 Rate Limit) im Log siehst.
-    * Verringere ihn (z.B. auf 50ms oder 0ms), wenn du extrem viele Lampen hast und eine schnellere Reaktion wünscht.
-
-### MQTT (Optional)
-Hier kannst du die Verbindung zu einem MQTT Broker aktivieren (z.B. für Home Assistant oder ioBroker).
-* **Aktivieren:** Schaltet die MQTT-Verbindung an oder aus.
-* **Broker:** IP oder Hostname (z.B. `192.168.1.50`).
-* **Port:** Standard `1883`.
-* **Prefix:** Das Haupt-Topic (Standard `loxhue`).
+* **Befehls-Drosselung (Queue):** Mindestzeit zwischen zwei Hue-Befehlen (Standard: 100ms). Erhöhe dies bei "429 Rate Limit" Fehlern.
+* **MQTT:** Konfiguration für externe Broker (Home Assistant etc.).
 
 ---
 
 ### 💡 Der "Alles" Befehl
-Die Namen `all` und `alles` sind reserviert. Du musst sie **nicht** mappen.
-Ein Befehl an `/all/0` schaltet automatisch alle gemappten Lichter aus.
+Die Namen `all` und `alles` sind reserviert. Ein Befehl an `/all/0` schaltet automatisch alle gemappten Lichter aus (mit 100ms Verzögerung pro Lampe, um das Netzteil zu schonen).
 
-* **Tipp:** Die Bridge schaltet die Lichter mit einer Verzögerung von 100ms nacheinander aus. Das schützt das Stromnetz und die Bridge vor Überlastung ("Popcorn-Effekt").
+```
+
+---
+
+### 4. `Loxone-Integration.md` (Export Button Position)
+
+*Änderungen:* Der Export-Button ist in V2 auf der Hauptseite rechts oben ("Aktiv"), nicht mehr im System-Tab versteckt.
+

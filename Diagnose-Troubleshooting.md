@@ -1,31 +1,27 @@
+
 # Diagnose & Troubleshooting
 
 ## Der Diagnose Tab 🩺
-Im Web-Dashboard findest du (wenn konfiguriert) den Tab **Diagnose**.
-Hier siehst du den Gesundheitsstatus deines Zigbee-Netzwerks.
+Im Web-Dashboard findest du den Tab **Diagnose**.
+Hier siehst du den Gesundheitsstatus deines Zigbee-Netzwerks, sortiert nach Dringlichkeit (Verbindungsfehler & leere Batterien zuerst).
 
-* **Grüner Punkt:** Alles OK.
-* **Roter Punkt:** Verbindung zur Lampe verloren (Stromlos?) oder Batterie kritisch.
-* **Intelligente Sortierung:** Die Liste sortiert automatisch nach Dringlichkeit:
-    1.  Verbindungsfehler (Disconnected)
-    2.  Niedriger Batteriestand (0% aufsteigend)
-    3.  Alphabetisch
-
-## Stabilitäts-Features 🛡️
-Die Bridge arbeitet im Hintergrund mit zwei Mechanismen für maximale Stabilität:
-
-1.  **Watchdog:** Überwacht den Datenstrom von der Hue Bridge. Werden länger als 60 Sekunden keine Daten (auch keine Heartbeats) empfangen, wird die Verbindung automatisch neu aufgebaut. Dies verhindert "Zombie-Verbindungen".
-2.  **Smart Queue:** Befehle an Lampen werden intelligent eingereiht und gedrosselt (konfigurierbar), um den Fehler "429 Too Many Requests" der Hue Bridge zu vermeiden.
-
-## Debug Modus 🐛
-Im Tab **⚙️ System** kannst du den **Debug Modus** zur Laufzeit aktivieren.
-Danach siehst du im Log-Fenster (unten) detaillierte Informationen:
-* `IN: /kueche/100` -> Was Loxone sendet.
-* `OUT -> Hue: {...}` -> Was wir an die Hue Bridge senden.
+## Server Logs & Suche 🔍 (Neu in V2.0)
+Im Tab **⚙️ System** findest du die Server-Logs.
+Dank der neuen **SQLite-Datenbank** kannst du:
+* **Filtern:** Klicke auf die Icons (💡, 📡, ⚙️), um nur bestimmte Kategorien zu sehen.
+* **Suchen:** Gib Text in das Suchfeld ein (z.B. "Wohnzimmer" oder "Error"), um gezielt Ereignisse zu finden.
+* **Download:** Lade das vollständige Log als Datei herunter, um es zu analysieren oder zu teilen.
 
 ## Bekannte Fehler & Lösungen
 
-### "Lichter reagieren verzögert / Popcorn-Effekt"
-Die Bridge nutzt eine **Smart Queue**. Wenn du viele Befehle gleichzeitig sendest (z.B. "Alles Aus" ohne den `/all` Befehl zu nutzen), werden diese gepuffert, um die Hue Bridge nicht zu überlasten.
-* **Lösung:** Nutze für Szenen den Befehl `/all/0` oder gruppiere Lampen in der Hue App zu einer Zone und mappe diese Zone.
-* **Tipp:** Du kannst die Drosselung ("Throttle") im System-Tab verringern (z.B. auf 50ms), wenn deine Hue Bridge stabil läuft.
+### "Lichter reagieren verzögert"
+Die Bridge nutzt eine **Smart Queue**. Wenn du viele Befehle gleichzeitig sendest (z.B. "Alles Aus" ohne den `/all` Befehl), werden diese gepuffert.
+* **Lösung:** Nutze `/all/0` oder gruppiere Lampen in Hue.
+* **Tipp:** Verringere die "Throttle" Zeit in den Einstellungen (Standard 100ms), wenn dein Netzwerk stabil ist.
+
+### "Gerät wird im Dashboard nicht aktualisiert"
+Wenn ein Gerät in Loxone funktioniert (UDP kommt an), aber im Dashboard der Status "hängt":
+* Prüfe, ob du die neueste Version (V2.0+) verwendest.
+* Drücke `F5` im Browser.
+* Falls du einen Adblocker nutzt, deaktiviere ihn für die Bridge-IP.
+
