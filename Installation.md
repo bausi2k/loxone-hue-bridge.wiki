@@ -63,3 +63,5 @@ Der `network_mode: "host"` funktioniert unter macOS und Windows Docker Desktop o
 **Lösung für lokale Tests:**
 Nutze `ports: - "8555:8555"` statt `network_mode: "host"`. Beachte, dass UDP-Rückmeldungen an Loxone in diesem Modus durch Firewalls blockiert sein könnten. Für den **Produktivbetrieb** empfehlen wir Linux/Raspberry Pi.
 
+
+[Weiter geht's mit ➤](Einrichtung-Mapping)
