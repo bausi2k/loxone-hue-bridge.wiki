@@ -49,4 +49,4 @@ Die Befehlserkennung folgt dem Muster: `hue.<dein_name>.<typ> \v`
 | **Taster** | `hue.taster.button \v` | `short_release`, `long_press` |
 
 
-
+[Weiter geht's hier](Loxone-Integration)
