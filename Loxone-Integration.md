@@ -48,11 +48,5 @@ Die Befehlserkennung folgt dem Muster: `hue.<dein_name>.<typ> \v`
 | **Temperatur** | `hue.flur.temp \v` | Grad Celsius |
 | **Taster** | `hue.taster.button \v` | `short_release`, `long_press` |
 
-```
 
----
-
-### 5. `Diagnose-Troubleshooting.md` (Logs Update)
-
-*Änderungen:* Hinweis auf die neue Log-Suche und SQLite.
 
