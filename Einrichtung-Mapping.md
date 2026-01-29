@@ -47,3 +47,5 @@ Hier kannst du deine Installation sichern und verwalten:
 
 ### 💡 Der "Alles" Befehl
 Die Namen `all` und `alles` sind reserviert. Ein Befehl an `/all/0` schaltet automatisch alle gemappten Lichter aus (mit 100ms Verzögerung pro Lampe, um das Netzteil zu schonen).
+
+[Weiter geht's hier](Loxone-Integration)
