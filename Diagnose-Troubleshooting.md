@@ -1,9 +1,14 @@
 
 # Diagnose & Troubleshooting
 
-## Der Diagnose Tab 🩺
-Im Web-Dashboard findest du den Tab **Diagnose**.
-Hier siehst du den Gesundheitsstatus deines Zigbee-Netzwerks, sortiert nach Dringlichkeit (Verbindungsfehler & leere Batterien zuerst).
+## Der Diagnose Tab 🩺 (Erweitert in V2.3)
+Im Web-Dashboard findest du den Tab **Diagnose**. Dieser ist nun in drei Bereiche unterteilt:
+
+1.  **Geräte & Batterien:** Zeigt alle gemappten Geräte. Batteriestände ≤ 10 % werden mit einem roten Badge (🪫 Leer) hervorgehoben und priorisiert angezeigt.
+2.  **Bridge & Zigbee Netzwerk:** Hier siehst du den Live-Verbindungsstatus jedes Zigbee-Geräts. 
+    * `connected`: Alles okay.
+    * `connectivity_issue`: Das Gerät ist nicht erreichbar (evtl. vom Strom getrennt).
+3.  **Lampen-Fähigkeiten:** Eine detaillierte Übersicht pro Lampe, ob sie Dimmen, Farbe oder Farbtemperatur (CT) unterstützt. Zudem siehst du hier, welche **Effekte** (z.B. `candle`, `fire`) die Lampe physikalisch beherrscht.
 
 ## Server Logs & Suche 🔍 (Neu in V2.0)
 Im Tab **⚙️ System** findest du die Server-Logs.

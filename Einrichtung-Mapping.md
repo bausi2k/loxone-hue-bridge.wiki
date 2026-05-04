@@ -25,7 +25,10 @@ Hier verknüpfst du deine Loxone-Logik mit den Hue-Geräten.
     * *Gruppierung:* 🚪 Türkontakte / 🏃 Bewegungsmelder / 📡 Sonstige.
 * **🔘 Schalter:** Übersicht deiner Taster und Dimmer.
 * **⚙️ System:** Einstellungen, Backup & Logs.
-* **🩺 Diagnose:** Zigbee-Verbindungsstatus und Batteriewarnungen.
+* **🩺 Diagnose (Erweitert in V2.3):** Umfassender Gesundheitscheck deiner Installation in drei Sektionen:
+    1.  **📋 Geräte & Batterien:** Alle gemappten Geräte im Überblick. Leere Batterien (≤ 10 %) werden rot hervorgehoben.
+    2.  **🌐 Bridge & Zigbee:** Zeigt den Verbindungsstatus (`connected` / `connectivity_issue`) jedes einzelnen Geräts sowie Bridge-Details.
+    3.  **🎭 Lampen-Fähigkeiten:** Tabelle, die zeigt, welche Lampe Dimmen, Farbe oder Weißtöne unterstützt und welche Effekte möglich sind.
 
 ---
 
@@ -46,6 +49,8 @@ Hier kannst du deine Installation sichern und verwalten:
 ---
 
 ### 💡 Der "Alles" Befehl
-Die Namen `all` und `alles` sind reserviert. Ein Befehl an `/all/0` schaltet automatisch alle gemappten Lichter aus (mit 100ms Verzögerung pro Lampe, um das Netzteil zu schonen).
+Die Namen `all` und `alles` sind reserviert. 
+* **Nativ (Neu in V2.3):** Ein Befehl an `/all/0` (oder `/all/1`) nutzt die native `bridge_home` Funktion der Hue Bridge. Das gesamte Haus wird nahezu zeitgleich geschaltet.
+* **Sequentiell (Fallback):** Falls die native Funktion nicht verfügbar ist, schaltet die Bridge automatisch alle gemappten Lichter nacheinander mit 100ms Verzögerung aus.
 
 [Weiter geht's hier](Loxone-Integration)

@@ -29,6 +29,23 @@ Adresse: `http://<IP-DER-BRIDGE>:8555`
 | Dimmen | `/name/<v>` | Werte 2-100%. |
 | Warmweiß | `/name/<v>` | Nutzt Loxone Smart Actuator Logik (z.B. `201002700`). |
 | Farbe | `/name/<v>` | Nutzt Loxone RGB Logik. |
+| **Alert (Blinken)** | `/{name}/alert` | Einmaliges "Breathe"-Blinken (ideal für Türklingel oder Alarm). |
+| **Effekt Stopp** | `/{name}/noeffect` | Stoppt den aktuell laufenden Effekt. |
+
+### Effekte & Alarmierung (Neu in V2.3)
+Einige Lampen unterstützen persistente Effekte. Diese laufen so lange, bis sie mit `/noeffect` oder einem Aus-Befehl gestoppt werden.
+
+| Effekt | Befehl | Beschreibung |
+|---|---|---|
+| 🕯️ **Candle** | `/{name}/candle` | Simuliert gemütliches Kerzenflackern. |
+| 🔥 **Fire** | `/{name}/fire` | Simuliert ein loderndes Kaminfeuer (neuere Lampen). |
+| 🌈 **Prism** | `/{name}/prism` | Sanfter Regenbogen-Farbwechsel. |
+| ✨ **Sparkle** | `/{name}/sparkle` | Funkelndes Licht. |
+| 🌅 **Sunrise** | `/{name}/sunrise/30` | Startet einen 30-sekündigen Sonnenaufgang (Zeit in Sek. anpassbar). |
+
+**Tipp:** Du kannst diese Befehle in Loxone einfach als **Virtuellen Ausgangsbefehl** mit dem festen Text (z.B. `/kueche/alert`) anlegen.
+
+---
 
 **⚠️ WICHTIG: Analogmerker verwenden!**
 Verbinde den Ausgang deines Lichtbausteins **immer** zuerst mit einem **Analogmerker** und diesen dann mit dem Virtuellen Ausgangsbefehl.

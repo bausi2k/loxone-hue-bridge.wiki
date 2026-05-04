@@ -1,4 +1,4 @@
-# Willkommen bei loxHueBridge V2 👋
+# Willkommen bei loxHueBridge V2.3 👋
 
 [![Buy Me A Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://www.buymeacoffee.com/bausi2k)
 
@@ -9,10 +9,12 @@ Im Gegensatz zu alten Lösungen, die ständig den Status abfragen müssen ("Poll
 ## Was kann die Bridge?
 
 * 🚀 **Echtzeit:** Sofortige Rückmeldung von Bewegung, Tastern und Lichtstatus.
-* 💾 **Persistenz (Neu in V2):** Dank nativer **SQLite Datenbank** gehen Logs bei Neustarts nicht mehr verloren und sind extrem schnell durchsuchbar.
+* 🎭 **Hue Effekte & Alerts (Neu in V2.3):** Nutze native Effekte wie Kerzenflackern, Feuer oder Regenbogen und lass Lichter bei Alarmierung blinken.
+* 💾 **Persistenz:** Dank nativer **SQLite Datenbank** gehen Logs bei Neustarts nicht mehr verloren und sind extrem schnell durchsuchbar.
 * 🛡️ **Backup & Restore:** Sichere deine Konfiguration und Mappings direkt über das Web-Interface.
 * 📡 **MQTT Support:** Paralleles Senden von Statuswerten an Home Assistant, ioBroker oder Node-RED.
-* 💡 **Smart Lighting:** Steuerung von Warmweiß, RGB und Dimmen mit automatischer Umrechnung.
+* 💡 **Smart Lighting:** Steuerung von Warmweiß, RGB und Dimmen mit automatischer Umrechnung und nativem "Alles Aus" Befehl.
+* 🩺 **Erweiterte Diagnose (Neu in V2.3):** Detaillierte Übersicht über Zigbee-Verbindungen, Lampen-Fähigkeiten und Batteriestände.
 * 🎛 **Hardware Support:** Unterstützt Hue Dimmer, Smart Buttons und den **Tap Dial Switch** (Drehring).
 * 🛠 **Einfachheit:** Setup-Wizard, grafisches Dashboard mit Filtern und XML-Import für Loxone.
 * 🐳 **Docker:** Läuft sauber gekapselt auf deinem Server (Raspberry Pi, NAS, etc.).
