@@ -84,6 +84,29 @@ Wenn es in Loxone funktioniert, im Dashboard aber hängt:
 * Läuft der Container mit `network_mode: "host"`? Unter macOS und Windows
   funktioniert das oft nicht – siehe [Installation](Installation).
 
+### „Nach einem Netzwerkausfall kam nichts mehr"
+Das sollte sich von selbst erledigen. Drei Mechanismen greifen:
+
+* **Ereignisverbindung (SSE):** Kommen fünf Minuten lang keine Daten von der
+  Hue Bridge, baut ein Watchdog die Verbindung neu auf. Im Log steht dann
+  „EventStream Watchdog: Keine Daten seit …s".
+
+  Die Schwelle ist bewusst so hoch. Die Hue Bridge sendet nur beim
+  Verbindungsaufbau ein Lebenszeichen, danach ausschließlich echte Ereignisse –
+  passiert im Haus nichts, ist Stille völlig normal. Mit einer früheren
+  Schwelle von 60 Sekunden löste der Watchdog 48-mal in 18 Stunden aus, und
+  jeder Fehlalarm ließ die Bridge während des Neuaufbaus kurz taub werden.
+
+* **MQTT:** Nach einem Abriss versucht die Bridge in festen Abständen erneut,
+  sich mit dem Broker zu verbinden.
+
+* **UDP nach Loxone:** Wird der Socket unbrauchbar, baut ihn die Bridge neu
+  auf – sowohl bei einem gemeldeten Fehler als auch dann, wenn das Senden
+  selbst fehlschlägt.
+
+Bleibt es trotzdem still, hilft ein Blick ins Log (Kategorie ⚙️) und im
+Zweifel ein **🔄 Server Neustart** im Untertab **🧰 Wartung**.
+
 ### „Die Oberfläche sieht seltsam aus"
 Die Bridge nutzt Container-Abfragen im Stylesheet. Sehr alte Browser (vor
 Chrome 105, Safari 16, Firefox 110) stellen die Gerätekarten dann einzeilig

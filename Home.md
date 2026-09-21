@@ -18,6 +18,7 @@ Im Gegensatz zu Lösungen, die ständig den Status abfragen ("Polling"), nutzt d
 * 📡 **MQTT:** Paralleles Senden aller Statuswerte an Home Assistant, ioBroker oder Node-RED.
 * 🎛 **Hardware:** Hue Dimmer, Smart Buttons und der **Tap Dial Switch** (Drehring).
 * 🌗 **Oberfläche:** Hell- und Dunkelmodus, eine Navigationsspalte links, auf dem Handy ein Burgermenü. Diagnose und System sind in Untertabs gegliedert.
+* 🛡️ **Selbstheilung:** Ein Watchdog überwacht die Ereignisverbindung zur Hue Bridge, die MQTT-Verbindung stellt sich nach einem Abriss selbst wieder her, und ein unbrauchbar gewordener UDP-Socket wird neu aufgebaut. Siehe [Diagnose](Diagnose-Troubleshooting).
 * 🐳 **Docker:** Läuft gekapselt auf Raspberry Pi, NAS oder Linux-Server.
 
 [Los geht's mit der Installation ➤](Installation)
