@@ -1,56 +1,118 @@
-
 # Einrichtung & Mapping
 
 Nach dem Start ist die Bridge unter `http://<IP-DES-SERVERS>:8555` erreichbar.
 
-## 1. Der Setup Wizard
+## 1. Der Setup-Assistent
 Beim ersten Aufruf begrüßt dich der Assistent:
-1.  **Suchen:** Die Bridge sucht im Netzwerk nach deiner Hue Bridge.
-2.  **Koppeln:** Du musst den großen runden Knopf auf der Hue Bridge drücken.
-3.  **Loxone:** Gib die IP deines Miniservers und den UDP-Port (Standard 7000) ein.
+1. **Suchen:** Die Bridge sucht im Netzwerk nach deiner Hue Bridge.
+2. **Koppeln:** Drücke den großen runden Knopf auf der Hue Bridge.
+3. **Loxone:** Gib die IP deines Miniservers und den UDP-Port ein (Standard 7000).
 
-## 2. Das Dashboard
-Hier verknüpfst du deine Loxone-Logik mit den Hue-Geräten.
+## 2. Die Oberfläche
 
-### Neue Verbindung erstellen
-1.  Gib links einen **eindeutigen Namen** ein (z.B. `kueche` oder `bwm_flur`). Dieser Name wird später in Loxone verwendet.
-2.  Wähle rechts das **Hue Gerät** aus.
-3.  Klicke auf **Speichern**.
+Links steht die **Navigationsspalte** mit fünf Bereichen. Auf schmalen
+Bildschirmen liegt sie hinter dem Burgermenü ☰ oben links und legt sich über
+die Ansicht; nach der Auswahl schließt sie von selbst.
 
-### Tabs & Funktionen
-* **💡 Lichter:** Übersicht aller Lampen. 
-    * *Gruppierung:* Eingeschaltet 💡 / Ausgeschaltet 🌑.
-    * *Sync:* Aktiviere die Checkbox **Sync**, wenn Statusänderungen (z.B. durch Alexa) aktiv an Loxone gemeldet werden sollen.
-* **📡 Sensoren:** Übersicht deiner Sensoren.
-    * *Gruppierung:* 🚪 Türkontakte / 🏃 Bewegungsmelder / 📡 Sonstige.
-* **🔘 Schalter:** Übersicht deiner Taster und Dimmer.
-* **⚙️ System:** Einstellungen, Backup & Logs.
-* **🩺 Diagnose (Erweitert in V2.3):** Umfassender Gesundheitscheck deiner Installation in drei Sektionen:
-    1.  **📋 Geräte & Batterien:** Alle gemappten Geräte im Überblick. Leere Batterien (≤ 10 %) werden rot hervorgehoben.
-    2.  **🌐 Bridge & Zigbee:** Zeigt den Verbindungsstatus (`connected` / `connectivity_issue`) jedes einzelnen Geräts sowie Bridge-Details.
-    3.  **🎭 Lampen-Fähigkeiten:** Tabelle, die zeigt, welche Lampe Dimmen, Farbe oder Weißtöne unterstützt und welche Effekte möglich sind.
+Oben rechts schaltet ein Knopf zwischen **🌓 System · ☀️ Hell · 🌙 Dunkel** um.
+„System" ist die Vorgabe und folgt der Einstellung deines Geräts. Die Wahl
+bleibt gespeichert.
+
+Neben dem Titel steht die laufende **Version**.
+
+| Bereich | Inhalt |
+|---|---|
+| 💡 **Lichter** | Lampen und Gruppen, getrennt nach „Ein" und „Aus" |
+| 📡 **Sensoren** | Kontakte, Bewegungsmelder und sonstige Fühler |
+| 🔘 **Schalter** | Taster, Dimmer und Drehringe |
+| ⚙️ **System** | Einstellungen · Wartung · Logs |
+| 🩺 **Diagnose** | Netzwerk · Geräte · Zuverlässigkeit |
+
+## 3. Eine Verbindung anlegen
+
+In den drei Gerätebereichen findest du links die Karte **Verbindung**:
+
+1. Wähle oben das **Hue-Gerät** aus.
+2. Darunter steht der **Loxone-Name** – er wird aus dem Gerätenamen
+   vorgeschlagen. Aus „WC Spiegel" wird `wcspiegel`, aus „Küche Arbeitslicht"
+   wird `kuechearbeitslicht`. Umlaute werden ausgeschrieben, Leerzeichen und
+   Sonderzeichen entfallen; der Name landet unverändert in der URL und muss
+   dort ansprechbar sein.
+3. Ist der Name schon vergeben, wird durchnummeriert (`wcspiegel2`).
+4. Du kannst den Vorschlag jederzeit überschreiben – deine Eingabe bleibt dann
+   stehen, auch wenn du danach ein anderes Gerät wählst.
+5. **Speichern.**
+
+Rechts steht die Liste **Zugeordnet** mit allen eingerichteten Verbindungen.
+Ein Klick auf einen Eintrag öffnet seine Einstellungen und den aktuellen Status.
+
+### Erkannte Loxone-Befehle
+Schickt Loxone einen Befehl an einen Namen, den es noch nicht gibt, erscheint
+er oben als Chip unter **⚡ Neue Loxone Befehle**. Ein Klick darauf übernimmt
+den Namen ins Formular – du musst dann nur noch das Hue-Gerät dazu wählen.
+
+### Die Sensorliste
+Sensoren sind nach Art gruppiert (🚪 Kontakte, 🏃 Bewegung, 📡 Sonstige) und
+innerhalb jeder Gruppe nach Zustand geteilt: **Offen** über **Geschlossen**,
+**Ausgelöst** über **Ruhig**. Innerhalb eines Blocks steht die schwächste
+Batterie oben, danach wird alphabetisch sortiert.
+
+Temperatur- und Helligkeitsfühler bekommen bewusst keine Zustandsblöcke – sie
+liegen immer an.
 
 ---
 
-## 3. System & Wartung (Tab ⚙️)
+## 4. System (Bereich ⚙️)
 
-### Wartung & Backup (Neu in V2.0)
-Hier kannst du deine Installation sichern und verwalten:
-* **📜 Logs herunterladen:** Lädt das Systemprotokoll als Textdatei (letzte 10.000 Einträge).
-* **🔄 Server Neustart:** Startet den Prozess sauber neu.
-* **💾 Backup erstellen:** Lädt eine JSON-Datei herunter, die deine Config und alle Mappings enthält.
-* **📂 Backup wiederherstellen:** Spielt ein Backup ein (überschreibt aktuelle Einstellungen).
+Dieser Bereich hat drei Untertabs.
 
 ### Einstellungen
-* **Übergangszeit (Fade):** Standard-Dauer für Lichtübergänge (Standard: 400ms).
-* **Befehls-Drosselung (Queue):** Mindestzeit zwischen zwei Hue-Befehlen (Standard: 100ms). Erhöhe dies bei "429 Rate Limit" Fehlern.
-* **MQTT:** Konfiguration für externe Broker (Home Assistant etc.).
+* **Loxone IP und UDP-Port** – wohin die Rückmeldungen gehen.
+* **Übergangszeit (Fade):** Dauer für Lichtübergänge, Standard 400 ms.
+* **Befehls-Drosselung (Queue):** Mindestabstand zwischen zwei Hue-Befehlen,
+  Standard 100 ms. Erhöhe den Wert bei „429 Rate Limit"-Fehlern.
+* **Debug-Modus:** Ausführliches Protokoll. Für den Alltag nicht nötig.
+* **MQTT:** Broker, Port, Zugangsdaten und Prefix.
+
+### Wartung
+* **📜 Logs herunterladen** – wahlweise die letzten 10.000 Zeilen oder ein
+  Zeitraum von 1, 3, 7 oder 14 Tagen. Die Datenbank bewahrt rund zehn Tage auf.
+* **🔄 Server Neustart** – startet den Prozess sauber neu.
+* **💾 Backup erstellen** – lädt Konfiguration und alle Mappings als JSON.
+* **📂 Backup wiederherstellen** – spielt ein Backup ein und überschreibt die
+  aktuellen Einstellungen.
+
+### Logs
+Das Protokoll mit Filtern nach Kategorie (💡 📡 🔘 ⚙️) und einem Suchfeld. Die
+Suche läuft über die **gesamte** Datenbank, nicht nur über das gerade
+angezeigte Fenster.
 
 ---
 
-### 💡 Der "Alles" Befehl
-Die Namen `all` und `alles` sind reserviert. 
-* **Nativ (Neu in V2.3):** Ein Befehl an `/all/0` (oder `/all/1`) nutzt die native `bridge_home` Funktion der Hue Bridge. Das gesamte Haus wird nahezu zeitgleich geschaltet.
-* **Sequentiell (Fallback):** Falls die native Funktion nicht verfügbar ist, schaltet die Bridge automatisch alle gemappten Lichter nacheinander mit 100ms Verzögerung aus.
+## 5. Einstellungen je Gerät
+
+Ein Klick auf einen Eintrag in der Liste **Zugeordnet** öffnet ein Fenster mit:
+
+* **Loxone Sync** – meldet Statusänderungen per UDP an Loxone zurück. Nötig,
+  wenn du auch über die Hue-App oder Alexa schaltest und Loxone das mitbekommen
+  soll.
+* **Dynamics ignorieren** – schaltet weiche Übergänge für dieses Gerät ab. Bei
+  reinen Ein/Aus-Geräten ohne Dimmfunktion ist die Option fest aktiv.
+* **Bei unzuverlässiger Übertragung** – siehe [Zuverlässigkeit](Zuverlaessigkeit).
+
+Darunter stehen der aktuelle Zustand und die technischen Daten des Geräts.
+
+---
+
+## 6. Der „Alles"-Befehl
+Die Namen `all` und `alles` sind reserviert.
+
+* **Nativ:** `/all/0` oder `/all/1` nutzt die `bridge_home`-Funktion der Hue
+  Bridge. Das gesamte Haus schaltet nahezu zeitgleich.
+* **Ohne Mapping:** Der Befehl funktioniert auch, wenn du gar nichts angelegt
+  hast. Willst du ihn trotzdem in der Liste sehen, wähle im Dropdown
+  **🏠 Alle Lichter** – als Name wird dann `all` vorgeschlagen.
+* **Ersatzweise:** Ist die native Funktion nicht verfügbar, schaltet die Bridge
+  alle gemappten Lichter nacheinander mit 100 ms Abstand.
 
 [Weiter geht's hier](Loxone-Integration)

@@ -2,4 +2,5 @@
 * [Installation](Installation)
 * [Einrichtung & Mapping](Einrichtung-Mapping)
 * [Loxone Integration](Loxone-Integration)
+* [Zuverlässigkeit](Zuverlaessigkeit)
 * [Diagnose & Fehlerbehebung](Diagnose-Troubleshooting)

@@ -1,22 +1,23 @@
-# Willkommen bei loxHueBridge V2.3 👋
+# Willkommen bei loxHueBridge V2.11 👋
 
 [![Buy Me A Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://www.buymeacoffee.com/bausi2k)
 
-**loxHueBridge** ist die moderne Brücke zwischen deinem **Loxone Miniserver**, der **Philips Hue Bridge (V2)** und optional **MQTT**.
+**loxHueBridge** ist die Brücke zwischen deinem **Loxone Miniserver**, der **Philips Hue Bridge (V2)** und optional **MQTT**.
 
-Im Gegensatz zu alten Lösungen, die ständig den Status abfragen müssen ("Polling"), nutzt diese Bridge die moderne **Hue Event API (SSE)**. Das bedeutet: Wenn du einen Lichtschalter drückst oder ein Bewegungsmelder auslöst, erfährt Loxone (oder dein MQTT Broker) das **in Echtzeit** (Push).
+Im Gegensatz zu Lösungen, die ständig den Status abfragen ("Polling"), nutzt diese Bridge die **Hue Event API (SSE)**. Drückst du einen Lichtschalter oder löst ein Bewegungsmelder aus, erfährt Loxone das **in Echtzeit**.
 
 ## Was kann die Bridge?
 
 * 🚀 **Echtzeit:** Sofortige Rückmeldung von Bewegung, Tastern und Lichtstatus.
-* 🎭 **Hue Effekte & Alerts (Neu in V2.3):** Nutze native Effekte wie Kerzenflackern, Feuer oder Regenbogen und lass Lichter bei Alarmierung blinken.
-* 💾 **Persistenz:** Dank nativer **SQLite Datenbank** gehen Logs bei Neustarts nicht mehr verloren und sind extrem schnell durchsuchbar.
-* 🛡️ **Backup & Restore:** Sichere deine Konfiguration und Mappings direkt über das Web-Interface.
-* 📡 **MQTT Support:** Paralleles Senden von Statuswerten an Home Assistant, ioBroker oder Node-RED.
-* 💡 **Smart Lighting:** Steuerung von Warmweiß, RGB und Dimmen mit automatischer Umrechnung und nativem "Alles Aus" Befehl.
-* 🩺 **Erweiterte Diagnose (Neu in V2.3):** Detaillierte Übersicht über Zigbee-Verbindungen, Lampen-Fähigkeiten und Batteriestände.
-* 🎛 **Hardware Support:** Unterstützt Hue Dimmer, Smart Buttons und den **Tap Dial Switch** (Drehring).
-* 🛠 **Einfachheit:** Setup-Wizard, grafisches Dashboard mit Filtern und XML-Import für Loxone.
-* 🐳 **Docker:** Läuft sauber gekapselt auf deinem Server (Raspberry Pi, NAS, etc.).
+* 💡 **Smart Lighting:** Warmweiß, RGB und Dimmen mit automatischer Umrechnung, dazu ein nativer „Alles Aus"-Befehl über die `bridge_home`-Funktion.
+* 🎭 **Effekte & Alerts:** Kerzenflackern, Kaminfeuer, Regenbogen und ein zeitgesteuerter Sonnenaufgang. Blinken auf Zuruf für Türklingel oder Alarm.
+* 📶 **Zuverlässigkeit je Gerät:** Für Lampen, die einen Befehl gelegentlich verschlucken, liest die Bridge den Zustand nach und sendet gezielt nach, was fehlt – ohne das Licht sichtbar ein zweites Mal zu schalten. Siehe [Zuverlässigkeit](Zuverlaessigkeit).
+* 🩺 **Diagnose:** Zigbee-Verbindung und Funkkanal, Batteriestände, Lampen-Fähigkeiten und eine Statistik, wie zuverlässig jede Lampe schaltet.
+* 💾 **Persistenz:** Logs liegen in einer SQLite-Datenbank, überstehen Neustarts und sind durchsuchbar. Export wahlweise über einen Zeitraum bis 14 Tage.
+* 🛡️ **Backup & Restore:** Konfiguration und Mappings über die Weboberfläche sichern und zurückspielen.
+* 📡 **MQTT:** Paralleles Senden aller Statuswerte an Home Assistant, ioBroker oder Node-RED.
+* 🎛 **Hardware:** Hue Dimmer, Smart Buttons und der **Tap Dial Switch** (Drehring).
+* 🌗 **Oberfläche:** Hell- und Dunkelmodus, eine Navigationsspalte links, auf dem Handy ein Burgermenü. Diagnose und System sind in Untertabs gegliedert.
+* 🐳 **Docker:** Läuft gekapselt auf Raspberry Pi, NAS oder Linux-Server.
 
 [Los geht's mit der Installation ➤](Installation)

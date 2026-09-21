@@ -4,12 +4,12 @@ Du hast zwei Möglichkeiten: Den komfortablen Import (empfohlen) oder die manuel
 
 ## Variante A: Smart Import (Empfohlen) 🏆
 
-1.  Öffne das **Dashboard** (Hauptansicht).
-2.  Klicke rechts oben bei der Liste "Aktiv" auf den Button **"📥 XML Exportieren"**.
+1.  Öffne den Bereich des Gerätetyps, den du exportieren willst.
+2.  Klicke rechts oben bei der Liste **Zugeordnet** auf **"📥 XML Exportieren"**.
 3.  Wähle im Popup die gewünschten Geräte aus (oder "Alles markieren").
 4.  Klicke auf **"Exportieren"**.
-    * Bist du im Tab **💡 Lichter**, erhältst du `lox_outputs.xml`.
-    * Bist du im Tab **📡 Sensoren** oder **🔘 Schalter**, erhältst du `lox_inputs.xml`.
+    * Im Bereich **💡 Lichter** erhältst du `lox_outputs.xml`.
+    * In **📡 Sensoren** oder **🔘 Schalter** erhältst du `lox_inputs.xml`.
 
 **In Loxone Config:**
 1.  Gehe zum Reiter **Miniserver** -> **Gerätevorlagen** -> **Vorlage importieren**.
@@ -32,7 +32,7 @@ Adresse: `http://<IP-DER-BRIDGE>:8555`
 | **Alert (Blinken)** | `/{name}/alert` | Einmaliges "Breathe"-Blinken (ideal für Türklingel oder Alarm). |
 | **Effekt Stopp** | `/{name}/noeffect` | Stoppt den aktuell laufenden Effekt. |
 
-### Effekte & Alarmierung (Neu in V2.3)
+### Effekte & Alarmierung
 Einige Lampen unterstützen persistente Effekte. Diese laufen so lange, bis sie mit `/noeffect` oder einem Aus-Befehl gestoppt werden.
 
 | Effekt | Befehl | Beschreibung |
@@ -41,9 +41,15 @@ Einige Lampen unterstützen persistente Effekte. Diese laufen so lange, bis sie 
 | 🔥 **Fire** | `/{name}/fire` | Simuliert ein loderndes Kaminfeuer (neuere Lampen). |
 | 🌈 **Prism** | `/{name}/prism` | Sanfter Regenbogen-Farbwechsel. |
 | ✨ **Sparkle** | `/{name}/sparkle` | Funkelndes Licht. |
+| 🔮 **Opal** | `/{name}/opal` | Schimmernder, milchiger Verlauf. |
+| 💫 **Glisten** | `/{name}/glisten` | Feines Glitzern. |
 | 🌅 **Sunrise** | `/{name}/sunrise/30` | Startet einen 30-sekündigen Sonnenaufgang (Zeit in Sek. anpassbar). |
 
-**Tipp:** Du kannst diese Befehle in Loxone einfach als **Virtuellen Ausgangsbefehl** mit dem festen Text (z.B. `/kueche/alert`) anlegen.
+**Tipp:** Du kannst diese Befehle in Loxone einfach als **Virtuellen Ausgangsbefehl** mit dem festen Text (z. B. `/kueche/alert`) anlegen.
+
+**Hinweis:** Welche Effekte eine Lampe tatsächlich beherrscht, steht im Bereich
+**🩺 Diagnose** unter **🔋 Geräte**. Nicht jede Lampe kann jeden Effekt. Einen
+Sonnenuntergang gibt es nicht – nur den zeitgesteuerten `sunrise`.
 
 ---
 
