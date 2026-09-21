@@ -1,67 +1,76 @@
 # Installation
 
-Die Bridge wird als Docker-Container bereitgestellt. Das ist der sicherste und einfachste Weg.
+Die Bridge wird als Docker-Container bereitgestellt. Das ist der einfachste Weg.
 
 ## Voraussetzungen
-* Ein Server mit Docker & Docker Compose (z.B. Raspberry Pi, Synology NAS, Unraid, Linux VM).
+* Ein Server mit Docker & Docker Compose (z. B. Raspberry Pi, Synology NAS, Unraid, Linux-VM).
 * Eine Philips Hue Bridge (eckiges Modell V2).
 * Einen Loxone Miniserver.
 
-## Variante A: Docker (Empfohlen) 🐳
+## Docker 🐳
 
 ### Schritt 1: Ordner erstellen
-Erstelle auf deinem Server einen Ordner, z.B. `loxhuebridge`.
+Erstelle auf deinem Server einen Ordner, z. B. `loxhuebridge`.
 
 ### Schritt 2: docker-compose.yml
-Erstelle in diesem Ordner eine Datei `docker-compose.yml` mit folgendem Inhalt:
+Erstelle darin eine Datei `docker-compose.yml`:
 
 ```yaml
 services:
   loxhuebridge:
-    image: ghcr.io/bausi2k/loxhuebridge:latest
+    image: ghcr.io/bausi2k/loxone-hue-bridge:latest
     container_name: loxhuebridge
     restart: always
-    # WICHTIG für Linux/Raspberry Pi: Host Mode für korrekte UDP Kommunikation
+    # WICHTIG für Linux/Raspberry Pi: Host Mode für korrekte UDP-Kommunikation
     network_mode: "host"
     environment:
       - TZ=Europe/Vienna
     volumes:
-      # Hier werden deine Einstellungen und die Datenbank gespeichert
+      # Hier liegen deine Einstellungen und die Datenbank
       - ./data:/app/data
-
 ```
+
+> **Achtung, falls du einer älteren Anleitung folgst:** Das Image heißt
+> `ghcr.io/bausi2k/loxone-hue-bridge`, nicht `loxhuebridge`. Unter dem alten
+> Namen ist kein Image veröffentlicht.
 
 ### Schritt 3: Starten
 
-Führe im Terminal in diesem Ordner aus:
-
 ```bash
 docker compose up -d
-
 ```
 
----
+Die Oberfläche ist danach unter `http://<IP-DES-SERVERS>:8555` erreichbar.
 
-## Variante B: Manuelle Installation (Experten) 🤓
-
-Falls du kein Docker nutzen möchtest, benötigst du zwingend **Node.js 24 (LTS)** oder neuer, da wir das native SQLite-Modul nutzen.
+### Aktualisieren
 
 ```bash
-git clone [https://github.com/bausi2k/loxhuebridge.git](https://github.com/bausi2k/loxhuebridge.git)
-cd loxhuebridge
-npm install
-node server.js
-
+docker compose pull && docker compose up -d
 ```
+
+Deine Konfiguration und die Logdatenbank liegen im Ordner `data/` und bleiben
+dabei erhalten.
 
 ---
 
 ## 💻 Spezialfall: Mac & Windows (Docker Desktop)
 
-Der `network_mode: "host"` funktioniert unter macOS und Windows Docker Desktop oft nicht korrekt.
+`network_mode: "host"` funktioniert unter macOS und Windows oft nicht korrekt.
 
-**Lösung für lokale Tests:**
-Nutze `ports: - "8555:8555"` statt `network_mode: "host"`. Beachte, dass UDP-Rückmeldungen an Loxone in diesem Modus durch Firewalls blockiert sein könnten. Für den **Produktivbetrieb** empfehlen wir Linux/Raspberry Pi.
+**Für lokale Tests:** Nutze `ports: - "8555:8555"` statt `network_mode: "host"`.
+UDP-Rückmeldungen an Loxone können in diesem Modus durch Firewalls blockiert
+sein. Für den **Produktivbetrieb** empfehlen wir Linux oder einen Raspberry Pi.
 
+---
+
+## Ohne Docker
+
+Der Quellcode dieses Projekts ist nicht öffentlich – eine Installation aus dem
+Repository ist deshalb nicht möglich. Der Container ist der vorgesehene Weg.
+
+Zur Einordnung, falls du den Container selbst betreibst: Im Abbild läuft
+**Node.js 24**. Das ist keine Empfehlung, sondern Voraussetzung – die Bridge
+nutzt das native SQLite-Modul, das es in älteren Versionen nur hinter einem
+Startparameter gibt.
 
 [Weiter geht's hier](Einrichtung-Mapping)
