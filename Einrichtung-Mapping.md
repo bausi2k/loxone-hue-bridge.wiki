@@ -46,6 +46,12 @@ In den drei Gerätebereichen findest du links die Karte **Verbindung**:
 Rechts steht die Liste **Zugeordnet** mit allen eingerichteten Verbindungen.
 Ein Klick auf einen Eintrag öffnet seine Einstellungen, den aktuellen Status und alle weiteren Angaben zum Gerät.
 
+**Umbenennen in der Hue-App:** Der Name unter dem Eintrag kommt aus der Hue Bridge. Benennst
+du ein Gerät dort um, übernimmt loxHueBridge den neuen Namen beim nächsten Start oder
+beim Öffnen des Dashboards; im Log steht dann `Name aktualisiert`. Der **Befehlsname**
+bleibt unverändert, in Loxone musst du also nichts anpassen. Der neue Name erscheint
+auch im Backup und als Kommentar im XML-Export.
+
 ### Erkannte Loxone-Befehle
 Schickt Loxone einen Befehl an einen Namen, den es noch nicht gibt, erscheint
 er oben als Chip unter **⚡ Neue Loxone Befehle**. Ein Klick darauf übernimmt
