@@ -55,11 +55,22 @@ damit in dasselbe Störfenster. Ist der Funkweg veraltet, ist er es auch
 
 Beide Optionen bleiben erhalten, sind aber nicht mehr empfohlen.
 
+**Überholte Nacharbeit wird verworfen.** Schaltet ein neuer Befehl die Lampe, bevor
+die zweite Hälfte beim Aufteilen oder die Wiederholung hinausgegangen ist, sendet
+die Bridge diese nicht mehr. Sonst käme ein veralteter Wert nach dem neuen an, und
+die Lampe flackerte kurz aus und an. Im Debug-Log steht dann
+`SKIP -> Hue (wcspiegel) [2/2]: ueberholt, nicht mehr gesendet [Warteschlange 52ms]`.
+Die Prüfung des
+Nachlesens ist davon nicht betroffen, sie entscheidet ohnehin neu. Primärbefehle
+werden nie verworfen.
+
 ## Was es kostet
 
 Ein Gerät mit eingeschaltetem Nachlesen erzeugt **drei zusätzliche Abfragen je
 Befehl**. Sie laufen über dieselbe Warteschlange wie alle anderen Befehle.
-Schalte die Option deshalb gezielt für auffällige Geräte ein, nicht für alle.
+Schalte die Option deshalb gezielt für auffällige Geräte ein, nicht für alle. Wie
+lange Befehle dort warten, zeigt das Log – siehe
+[Lichter reagieren verzögert](Diagnose-Troubleshooting).
 
 Zwei Feinheiten:
 

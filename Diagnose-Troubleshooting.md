@@ -17,12 +17,45 @@ Verbindungsdaten der Hue Bridge und des Zigbee-Netzes:
   * `connectivity_issue` – das Gerät ist nicht erreichbar. Rot hervorgehoben.
 
 ### 🔋 Geräte
-Alle zugeordneten Geräte im Überblick:
+Alle zugeordneten Geräte im Überblick, **nach Typ gruppiert**: 💡 Licht,
+📦 Gruppe, 📡 Sensor, 🔘 Schalter – jeweils mit der Anzahl.
 
 * **Batteriestände.** Unter 20 % orange, unter 10 % rot mit dem Zusatz „Leer".
+* **Letzter Wert** des Geräts, etwa „On:1 Bri:62".
 * **Lampen-Fähigkeiten:** ob eine Lampe Dimmen, Farbe oder Farbtemperatur
   beherrscht – und welche **Effekte** sie physikalisch kann. Nicht jede Lampe
   kann jeden Effekt.
+
+Jede Zeile ist **klickbar**, auch per Tastatur (Enter). Das kleine ⓘ am Zeilenende
+weist darauf hin. Der Klick öffnet das Detailfenster.
+
+#### Das Detailfenster
+Es zeigt alles, was loxHueBridge und die Hue Bridge über das Gerät wissen. Oben stehen
+die **Einstellungen** und der **aktuelle Status** (siehe
+[Einrichtung & Mapping](Einrichtung-Mapping)). Darunter folgt, was beim Öffnen von der
+Hue Bridge nachgeladen wird:
+
+* **Fähigkeiten** (nur Lampen): Dimmen, Farbe und Weißtöne. Beim **Weißton-Bereich**
+  stehen zwei Angaben nebeneinander: *verwendet* – damit rechnet die Bridge – und
+  *Bridge meldet* – das gibt die Lampe an. Meldet sie keinen Bereich, rechnet die
+  Bridge mit 153–500 mirek (2000–6536 K) und schreibt **Ersatzwert** dazu. Dazu kommen
+  die kleinste Helligkeit, der Farbraum und die Effekte.
+* **Gerät:** Hersteller, Produkt, Modell-ID, Softwarestand, Zertifizierung und der
+  Name auf der Hue Bridge.
+* **Zigbee:** Status, MAC-Adresse (verrät den Hersteller) und Kanal.
+* **Strom:** Batteriestand und -zustand.
+* **Gruppe:** Raum oder Zone, Name und Mitglieder.
+* **Weitere Dienste** mit allen Feldern: der Zustand des Lichts auf der Hue Bridge,
+  Bewegung, Temperatur, Helligkeit, Kontakt und Tasten.
+* **Zuverlässigkeit** seit dem letzten Neustart (siehe unten).
+
+Zwei Bereiche sind eingeklappt: **Lokale Daten** (Mapping und Status, jedes Feld) und
+**Rohdaten der Bridge** als JSON. Die Rohdaten eignen sich zum Kopieren in ein
+GitHub-Issue, wenn sich ein Gerät unerwartet verhält.
+
+Das Fenster öffnet sofort; die Angaben der Hue Bridge erscheinen, sobald sie
+antworten. Antwortet sie nicht, bleiben die lokalen Daten sichtbar und der Grund
+steht oben im Fenster.
 
 ### 📶 Zuverlässigkeit
 Je Lampe, wie viele Befehle nicht angekommen sind, und bei eingeschaltetem
@@ -57,8 +90,33 @@ Der Helligkeitswert ist auf dem Funkweg verlorengegangen. Das ist der häufigste
 Fall und hat eine eigene Seite: [Zuverlässigkeit](Zuverlaessigkeit).
 
 ### „Lichter reagieren verzögert"
-Die Bridge nutzt eine Warteschlange, damit die Hue Bridge nicht überlastet wird
-(Fehler 429). Viele Befehle gleichzeitig werden gepuffert.
+**Erst messen, dann ändern.** Die Bridge nutzt eine Warteschlange, damit die Hue
+Bridge nicht überlastet wird (Fehler 429). Im Debug-Modus nennt jede gesendete
+Zeile, wie lange der Befehl dort stand:
+
+```
+OUT -> Hue (wcspiegel) [Warteschlange 1179ms]: {"on":{"on":false}}
+```
+
+Steht ein Befehl **zwei Sekunden oder länger** an, kommt zusätzlich eine Warnung –
+auch ohne Debug-Modus, in der Kategorie ⚙️:
+
+```
+Warteschlange (light) fuer fernseher stand 2149ms an, bevor der Befehl gesendet wurde. Noch 0 Befehl(e) warten.
+```
+
+Das trennt die möglichen Ursachen:
+
+* **Wartezeit klein, das Licht reagiert trotzdem spät:** Die Zeit geht nicht in der
+  Warteschlange verloren. Prüfe die Hue Bridge, den Funkweg und Loxone. Die Zahl misst
+  nur die Warteschlange; zwischen `IN` und `OUT` kann zusätzlich Zeit vergehen. Ist
+  auch sonst alles träge, hilft der nächste Abschnitt.
+* **Wartezeit groß:** Die Befehle stauen sich. Entweder kam ein Schwall gleichzeitiger
+  Befehle – alle Einzellichter teilen sich eine Warteschlange, Gruppen haben eine
+  eigene –, oder die Hue Bridge hat nicht geantwortet. Im zweiten Fall stehen kurz
+  davor `ECONNREFUSED`, `503` oder `timeout of 5000ms exceeded` im Log.
+
+Wenn es ein Stau ist, helfen diese Hebel:
 
 * Nutze `/all/0` statt vieler Einzelbefehle.
 * Fasse Lampen in der Hue-App zu Gruppen zusammen und steuere die Gruppe.
@@ -69,6 +127,55 @@ Beachte: Für **Gruppen** lässt die Bridge höchstens einen Befehl pro Sekunde
 durch – mehr verträgt die Hue Bridge nicht. Identische Wiederholungen werden
 dabei übersprungen und tauchen im Debug-Modus als `SKIP` im Log auf. Spätestens
 alle fünf Minuten geht auch ein unveränderter Befehl wieder hinaus.
+
+### „Alles ist träge – liegt es an der NAS?"
+Läuft die Bridge auf einer NAS, kann deren Speicher die Ursache sein. Im Debug-Modus
+schreibt die Bridge jede Logzeile in eine Datenbank (`logs.db`). Ist der Datenträger
+langsam, wartet sie bei jedem Schreibzugriff mit, und das fällt als Verzögerung beim
+Schalten auf. Ein ausgeschalteter Debug-Modus verringert die Schreibzugriffe deutlich.
+
+**1. Auslastung messen** – auf der NAS per SSH:
+
+```bash
+iostat -x 2 3
+```
+
+Interessant sind die Spalten `w_await` (Wartezeit je Schreibzugriff in Millisekunden)
+und `%util`. Eine gesunde SSD liegt bei wenigen Millisekunden. Dauerhaft über 100 ms
+bei einer Auslastung nahe 100 % ist ein Befund. Vergleiche die Laufwerke
+untereinander: Fällt **ein** Laufwerk eines Cache-Paares aus der Reihe, liegt es an diesem.
+
+**2. Das Laufwerk eingrenzen** (Synology):
+
+```bash
+sudo synodisk --info /dev/nvme1n1            # Modell
+sudo synodisk --smart_info_get /dev/nvme1n1  # Zustand und Verschleiß
+sudo lspci | grep "Class 0108"               # Adressen der NVMe-Laufwerke
+sudo lspci -vvv -s 02:00.0 | grep LnkSta     # PCIe-Anbindung (Adresse anpassen)
+```
+
+* **SMART:** `Percentage Used` zeigt den Verschleiß, `Media errors` und
+  `Critical Warning` sollten 0 sein. Ist alles unauffällig und das Laufwerk
+  trotzdem langsam, ist es kein Defekt, sondern ein Leistungsproblem.
+* **`LnkSta`:** zeigt, mit welcher Geschwindigkeit der Slot das Laufwerk anbindet,
+  etwa `Speed 5GT/s (downgraded), Width x1`. Läuft das bei beiden Laufwerken gleich,
+  kommt der Unterschied vom Laufwerk, nicht vom Slot.
+
+**Ein Beispiel aus der Praxis:** Nach dem Tausch einer Cache-SSD an einer DS918+
+schalteten Lichter wieder träge, obwohl die Wartezeiten in der Warteschlange unter
+einer Sekunde lagen. `iostat` zeigte bei der neuen SSD (Kingston KC3000) 140–200 ms
+je Schreibzugriff bei fast voller Auslastung, bei der älteren (WD Black SN7100)
+5–7 ms. SMART war bei beiden einwandfrei, beide liefen mit derselben Anbindung
+(5 GT/s, x1). Vermutlich kommt der Controller der neuen SSD mit der eingeschränkten
+Anbindung schlechter zurecht.
+
+**3. Gegenprobe:** Lass den Container zeitweise auf einem anderen Gerät laufen, etwa
+einem Raspberry Pi. Kopiere den `data`-Ordner, stoppe den Container auf der NAS
+(`docker stop loxhuebridge`) und starte ihn auf dem Pi. Starte nie beide gleichzeitig,
+sonst senden beide an dieselbe Hue Bridge und an Loxone. Läuft es dort sauber, liegt
+es am Speicher der NAS. Schalte auf dem Pi vorher den **SD-Card Mode** ein (siehe
+[Einrichtung & Mapping](Einrichtung-Mapping)), damit das Log die SD-Karte nicht
+belastet.
 
 ### „Ein Gerät wird im Dashboard nicht aktualisiert"
 Wenn es in Loxone funktioniert, im Dashboard aber hängt:
