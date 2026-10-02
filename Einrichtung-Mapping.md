@@ -44,7 +44,7 @@ In den drei Gerätebereichen findest du links die Karte **Verbindung**:
 5. **Speichern.**
 
 Rechts steht die Liste **Zugeordnet** mit allen eingerichteten Verbindungen.
-Ein Klick auf einen Eintrag öffnet seine Einstellungen und den aktuellen Status.
+Ein Klick auf einen Eintrag öffnet seine Einstellungen, den aktuellen Status und alle weiteren Angaben zum Gerät.
 
 ### Erkannte Loxone-Befehle
 Schickt Loxone einen Befehl an einen Namen, den es noch nicht gibt, erscheint
@@ -72,6 +72,10 @@ Dieser Bereich hat drei Untertabs.
 * **Befehls-Drosselung (Queue):** Mindestabstand zwischen zwei Hue-Befehlen,
   Standard 100 ms. Erhöhe den Wert bei „429 Rate Limit"-Fehlern.
 * **Debug-Modus:** Ausführliches Protokoll. Für den Alltag nicht nötig.
+* **SD-Card Mode:** Schaltet die Schreibzugriffe auf `logs.db` ab. Die Logs liegen
+  dann nur im Arbeitsspeicher (die letzten 500 Zeilen) und gehen beim Neustart
+  verloren. Sinnvoll auf einem Raspberry Pi mit SD-Karte oder bei einem langsamen
+  Datenträger.
 * **MQTT:** Broker, Port, Zugangsdaten und Prefix.
 
 ### Wartung
@@ -100,7 +104,11 @@ Ein Klick auf einen Eintrag in der Liste **Zugeordnet** öffnet ein Fenster mit:
   reinen Ein/Aus-Geräten ohne Dimmfunktion ist die Option fest aktiv.
 * **Bei unzuverlässiger Übertragung** – siehe [Zuverlässigkeit](Zuverlaessigkeit).
 
-Darunter stehen der aktuelle Zustand und die technischen Daten des Geräts.
+Darunter stehen der aktuelle Zustand und die technischen Daten des Geräts. Was die
+Bridge darüber hinaus weiß – Fähigkeiten, Zigbee-Angaben, Batterie, Rohdaten –,
+wird beim Öffnen nachgeladen. Dasselbe Fenster öffnet sich in der Diagnose per
+Klick auf ein Gerät; was es im Einzelnen zeigt, steht unter
+[Diagnose](Diagnose-Troubleshooting#das-detailfenster).
 
 ---
 

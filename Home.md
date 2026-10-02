@@ -1,4 +1,4 @@
-# Willkommen bei loxHueBridge V2.11 👋
+# Willkommen bei loxHueBridge V2.12 👋
 
 [![Buy Me A Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://www.buymeacoffee.com/bausi2k)
 
@@ -12,7 +12,8 @@ Im Gegensatz zu Lösungen, die ständig den Status abfragen ("Polling"), nutzt d
 * 💡 **Smart Lighting:** Warmweiß, RGB und Dimmen mit automatischer Umrechnung, dazu ein nativer „Alles Aus"-Befehl über die `bridge_home`-Funktion.
 * 🎭 **Effekte & Alerts:** Kerzenflackern, Kaminfeuer, Regenbogen und ein zeitgesteuerter Sonnenaufgang. Blinken auf Zuruf für Türklingel oder Alarm.
 * 📶 **Zuverlässigkeit je Gerät:** Für Lampen, die einen Befehl gelegentlich verschlucken, liest die Bridge den Zustand nach und sendet gezielt nach, was fehlt – ohne das Licht sichtbar ein zweites Mal zu schalten. Siehe [Zuverlässigkeit](Zuverlaessigkeit).
-* 🩺 **Diagnose:** Zigbee-Verbindung und Funkkanal, Batteriestände, Lampen-Fähigkeiten und eine Statistik, wie zuverlässig jede Lampe schaltet.
+* 🩺 **Diagnose:** Zigbee-Verbindung und Funkkanal, Batteriestände, Lampen-Fähigkeiten und eine Statistik, wie zuverlässig jede Lampe schaltet. Ein Klick auf ein Gerät zeigt alle Informationen – vom Weißton-Bereich bis zu den Rohdaten der Bridge.
+* ⏱️ **Wartezeit sichtbar:** Das Log nennt, wie lange ein Befehl in der Warteschlange stand, und warnt ab zwei Sekunden. So lässt sich klären, ob eine Verzögerung bei der Bridge oder woanders entsteht.
 * 💾 **Persistenz:** Logs liegen in einer SQLite-Datenbank, überstehen Neustarts und sind durchsuchbar. Export wahlweise über einen Zeitraum bis 14 Tage.
 * 🛡️ **Backup & Restore:** Konfiguration und Mappings über die Weboberfläche sichern und zurückspielen.
 * 📡 **MQTT:** Paralleles Senden aller Statuswerte an Home Assistant, ioBroker oder Node-RED.
