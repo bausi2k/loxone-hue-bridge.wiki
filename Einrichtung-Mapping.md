@@ -57,6 +57,19 @@ Schickt Loxone einen Befehl an einen Namen, den es noch nicht gibt, erscheint
 er oben als Chip unter **⚡ Neue Loxone Befehle**. Ein Klick darauf übernimmt
 den Namen ins Formular – du musst dann nur noch das Hue-Gerät dazu wählen.
 
+### Erreichbarkeit einer Lampe (`reachable`)
+Für jede als Lampe zugeordnete Verbindung meldet die Bridge zusätzlich, ob die
+Lampe per Zigbee erreichbar ist: `hue.<name>.reachable 1` oder `0` (bei
+aktivem **Loxone Sync**, genau wie `on` und `bri`). Auch per MQTT.
+
+In Loxone legst du dafür einen **virtuellen UDP-Eingang** mit der
+Befehlserkennung `hue.<name>.reachable \v` an. Der XML-Export enthält ihn nicht.
+Mit der steigenden Flanke kannst du den gewünschten Zustand erneut senden.
+
+Der Wert `on` ändert sich bei einer nicht erreichbaren Lampe **nicht**: Die
+Bridge meldet weiter den Sollzustand. Filtere in Loxone auf `reachable`.
+Gruppen, Sensoren und Taster haben keinen solchen Wert.
+
 ### Die Sensorliste
 Sensoren sind nach Art gruppiert (🚪 Kontakte, 🏃 Bewegung, 📡 Sonstige) und
 innerhalb jeder Gruppe nach Zustand geteilt: **Offen** über **Geschlossen**,

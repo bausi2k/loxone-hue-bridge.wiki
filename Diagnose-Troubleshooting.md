@@ -21,7 +21,8 @@ Alle zugeordneten Geräte im Überblick, **nach Typ gruppiert**: 💡 Licht,
 📦 Gruppe, 📡 Sensor, 🔘 Schalter – jeweils mit der Anzahl.
 
 * **Batteriestände.** Unter 20 % orange, unter 10 % rot mit dem Zusatz „Leer".
-* **Letzter Wert** des Geräts, etwa „On:1 Bri:62".
+* **Letzter Wert** des Geräts, etwa „On:1 Bri:62". Ist eine Lampe nicht
+  erreichbar, steht davor „Nicht erreichbar".
 * **Lampen-Fähigkeiten:** ob eine Lampe Dimmen, Farbe oder Farbtemperatur
   beherrscht – und welche **Effekte** sie physikalisch kann. Nicht jede Lampe
   kann jeden Effekt.
@@ -64,6 +65,10 @@ Abweichungen bei vierzehn Prüfungen.
 
 Bei Geräten ohne eingeschaltetes Nachlesen bleibt die Spalte leer – eine 0
 würde dort fälschlich nahelegen, es sei geprüft worden.
+
+Die Spalte **Nicht ausgeführt** zählt Befehle, die die Bridge ausdrücklich
+abgelehnt hat, meist mit „communication issues", weil die Lampe nicht erreichbar
+war. Fährst du mit der Maus über die Zahl, siehst du den letzten Fehlertext.
 
 Was du mit diesen Zahlen anfängst, steht unter [Zuverlässigkeit](Zuverlaessigkeit).
 
@@ -183,6 +188,18 @@ Wenn es in Loxone funktioniert, im Dashboard aber hängt:
 * Lade die Seite neu (`F5`).
 * Prüfe im Untertab **🌐 Netzwerk**, ob das Gerät `connectivity_issue` meldet.
 * Falls du einen Adblocker nutzt, deaktiviere ihn für die Adresse der Bridge.
+
+### „Eine Lampe steht auf AN, ist aber aus oder nicht erreichbar"
+Ist eine Lampe per Zigbee nicht erreichbar (in der Hue-App „Nicht erreichbar"),
+meldet die Bridge weiter den zuletzt gesetzten Zustand. Die Bridge zeigt dann
+im Dashboard das Kennzeichen **NICHT ERREICHBAR**, und der Wert `reachable`
+steht auf 0.
+
+* Prüfe im Untertab **🌐 Netzwerk**, ob das Gerät `connectivity_issue` meldet.
+* Ein Befehl an so eine Lampe wird nicht mehr als ausgeführt gezählt: Das Log
+  enthält eine Warnung, und der Zustand wird nicht gesetzt.
+* Kommt die Lampe zurück, lädt die Bridge ihren Zustand neu.
+* Nutze `reachable` in Loxone, siehe [Einrichtung & Mapping](Einrichtung-Mapping).
 
 ### „Loxone bekommt keine Rückmeldungen"
 * Steht bei dem Gerät **Loxone Sync** auf aktiv? Ohne diese Option meldet die
