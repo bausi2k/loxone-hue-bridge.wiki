@@ -90,6 +90,11 @@ bei vierzehn Prüfungen.
 Bei Geräten ohne eingeschaltetes Nachlesen bleibt die Spalte leer. Eine 0 würde
 dort fälschlich nahelegen, es sei geprüft worden.
 
+Die Spalte **Nicht ausgeführt** ist etwas anderes als ein Widerspruch: Hier hat
+die Bridge den Befehl selbst abgelehnt, meist weil die Lampe nicht erreichbar
+ist. Solche Befehle werden nicht wiederholt, und der Zustand gilt nicht als
+gesetzt.
+
 ## Wenn nichts hilft
 
 Bleibt eine einzelne Lampe auffällig, während alle anderen sauber schalten, ist
