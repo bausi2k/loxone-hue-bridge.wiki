@@ -59,15 +59,24 @@ den Namen ins Formular – du musst dann nur noch das Hue-Gerät dazu wählen.
 
 ### Erreichbarkeit einer Lampe (`reachable`)
 Für jede als Lampe zugeordnete Verbindung meldet die Bridge zusätzlich, ob die
-Lampe per Zigbee erreichbar ist: `hue.<name>.reachable 1` oder `0` (bei
-aktivem **Loxone Sync**, genau wie `on` und `bri`). Auch per MQTT.
+Lampe per Zigbee erreichbar ist: `hue.<name>.reachable 1` oder `0`. Der Wert
+geht **auch ohne Loxone Sync** hinaus, außerdem per MQTT. Beim Start der Bridge
+wird er einmal neu gesendet, sodass Loxone ihn nach einem eigenen Neustart
+sofort kennt.
 
 In Loxone legst du dafür einen **virtuellen UDP-Eingang** mit der
 Befehlserkennung `hue.<name>.reachable \v` an. Der XML-Export enthält ihn nicht.
 Mit der steigenden Flanke kannst du den gewünschten Zustand erneut senden.
 
-Der Wert `on` ändert sich bei einer nicht erreichbaren Lampe **nicht**: Die
-Bridge meldet weiter den Sollzustand. Filtere in Loxone auf `reachable`.
+**Solange eine Lampe nicht erreichbar ist, gehen ihre Zustandswerte `on`,
+`bri`, `mirek` und `hex` nicht mehr hinaus** (weder per UDP noch per MQTT).
+Die Bridge meldet für so eine Lampe weiter den Sollzustand, und der wäre falsch.
+Loxone behält den letzten bekannten Wert, `reachable 0` zeigt, dass er nicht
+belastbar ist. Kommt die Lampe zurück, geht erst `reachable 1` hinaus und danach
+der frisch geladene Zustand.
+
+Das gilt auch, wenn eine Lampe am Wandschalter ausgeschaltet wird: Sie geht von
+selbst auf `reachable 0`, Loxone sieht kein „on 0".
 Gruppen, Sensoren und Taster haben keinen solchen Wert.
 
 ### Die Sensorliste

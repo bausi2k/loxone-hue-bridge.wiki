@@ -191,13 +191,15 @@ Wenn es in Loxone funktioniert, im Dashboard aber hängt:
 
 ### „Eine Lampe steht auf AN, ist aber aus oder nicht erreichbar"
 Ist eine Lampe per Zigbee nicht erreichbar (in der Hue-App „Nicht erreichbar"),
-meldet die Bridge weiter den zuletzt gesetzten Zustand. Die Bridge zeigt dann
-im Dashboard das Kennzeichen **NICHT ERREICHBAR**, und der Wert `reachable`
-steht auf 0.
+meldet die Hue Bridge weiter den zuletzt gesetzten Zustand. Das Dashboard zeigt
+dann das Kennzeichen **NICHT ERREICHBAR**, und der Wert `reachable` steht auf 0.
+Die angezeigten Werte sind die letzten bekannten, nicht der echte Zustand.
 
 * Prüfe im Untertab **🌐 Netzwerk**, ob das Gerät `connectivity_issue` meldet.
 * Ein Befehl an so eine Lampe wird nicht mehr als ausgeführt gezählt: Das Log
   enthält eine Warnung, und der Zustand wird nicht gesetzt.
+* Solange die Lampe nicht erreichbar ist, melden wir ihre Werte (`on`, `bri`,
+  Farbe) nicht an Loxone und MQTT. Loxone behält den letzten Wert.
 * Kommt die Lampe zurück, lädt die Bridge ihren Zustand neu.
 * Nutze `reachable` in Loxone, siehe [Einrichtung & Mapping](Einrichtung-Mapping).
 
