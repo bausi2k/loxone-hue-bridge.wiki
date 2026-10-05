@@ -12,7 +12,10 @@ Verbindungsdaten der Hue Bridge und des Zigbee-Netzes:
   ein Vergleich der Nummern führt in die Irre. Vergleichbar sind nur die
   Frequenzen: Ein WLAN-Kanal belegt 20 MHz, also ±10 MHz um seine Mittenfrequenz.
 * **Extended PAN ID** – die Kennung deines Zigbee-Netzes.
-* **Verbindungsstatus je Gerät:**
+* **Verbindungsstatus je Gerät,** nach **Gruppe** (💡 Licht, 📡 Sensor,
+  🔘 Schalter, 🔧 Sonstige) und darin alphabetisch nach Name sortiert. Neben dem
+  Namen stehen **Hersteller und Modell** des Geräts, so lässt sich ein
+  auffälliges Gerät gleich einem Fabrikat zuordnen:
   * `connected` – alles in Ordnung.
   * `connectivity_issue` – das Gerät ist nicht erreichbar. Rot hervorgehoben.
 
@@ -65,6 +68,11 @@ Abweichungen bei vierzehn Prüfungen.
 
 Bei Geräten ohne eingeschaltetes Nachlesen bleibt die Spalte leer – eine 0
 würde dort fälschlich nahelegen, es sei geprüft worden.
+
+Die Spalte **Hersteller / Modell** nennt Hersteller und darunter das Modell der
+Lampe, etwa „GLEDOPTO, GL-C-008P". Das hilft beim Vergleichen: Häufen sich
+Widersprüche bei einem Fabrikat, liegt es meist an der Lampe und nicht an der
+Bridge.
 
 Die Spalte **Nicht ausgeführt** zählt Befehle, die die Bridge ausdrücklich
 abgelehnt hat, meist mit „communication issues", weil die Lampe nicht erreichbar
@@ -191,13 +199,15 @@ Wenn es in Loxone funktioniert, im Dashboard aber hängt:
 
 ### „Eine Lampe steht auf AN, ist aber aus oder nicht erreichbar"
 Ist eine Lampe per Zigbee nicht erreichbar (in der Hue-App „Nicht erreichbar"),
-meldet die Bridge weiter den zuletzt gesetzten Zustand. Die Bridge zeigt dann
-im Dashboard das Kennzeichen **NICHT ERREICHBAR**, und der Wert `reachable`
-steht auf 0.
+meldet die Hue Bridge weiter den zuletzt gesetzten Zustand. Das Dashboard zeigt
+dann das Kennzeichen **NICHT ERREICHBAR**, und der Wert `reachable` steht auf 0.
+Die angezeigten Werte sind die letzten bekannten, nicht der echte Zustand.
 
 * Prüfe im Untertab **🌐 Netzwerk**, ob das Gerät `connectivity_issue` meldet.
 * Ein Befehl an so eine Lampe wird nicht mehr als ausgeführt gezählt: Das Log
   enthält eine Warnung, und der Zustand wird nicht gesetzt.
+* Solange die Lampe nicht erreichbar ist, melden wir ihre Werte (`on`, `bri`,
+  Farbe) nicht an Loxone und MQTT. Loxone behält den letzten Wert.
 * Kommt die Lampe zurück, lädt die Bridge ihren Zustand neu.
 * Nutze `reachable` in Loxone, siehe [Einrichtung & Mapping](Einrichtung-Mapping).
 
