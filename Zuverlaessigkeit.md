@@ -42,6 +42,22 @@ Helligkeitseinbruch im Mittel nach rund 50 Sekunden auf, in Einzelfällen erst
 nach 112. Die erste Stufe bei 5 Sekunden fängt dagegen ab, was der Funk schon
 beim ersten Versuch verschluckt hat.
 
+### Sofort nachsteuern bei Helligkeitseinbrüchen
+
+Manche Lampen (etwa Paulmann 500.48) bestätigen einen Befehl gegenüber der Bridge
+sofort und melden **10 bis 35 Sekunden später** ihre echte Helligkeit, etwa 0,4 %
+statt 100 %. Bei eingeschaltetem **Nachlesen** reagiert die Bridge auf genau diese
+Meldung: Sie sendet **sofort nur die Helligkeit** nach, ohne „ein" und ohne
+Überblendzeit. Im Log steht:
+
+```
+kuechearbeitslicht weicht ab (bri=0.4 statt 100) - wird sofort nachgesteuert [Ereignis]
+```
+
+Das gilt zwischen 2 und 45 Sekunden nach dem Befehl, höchstens zweimal je Befehl,
+nur für die Helligkeit und nicht für nicht erreichbare Lampen. Ein abweichender
+Schaltzustand wird weiter bei der Prüfung nach 5, 60 und 120 Sekunden korrigiert.
+
 ### Zu den beiden anderen
 
 Für **Einschalten aufteilen** und **Befehl wiederholen** ließ sich in einer

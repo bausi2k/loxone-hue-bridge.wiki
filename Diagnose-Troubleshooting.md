@@ -125,8 +125,9 @@ Das trennt die möglichen Ursachen:
   nur die Warteschlange; zwischen `IN` und `OUT` kann zusätzlich Zeit vergehen. Ist
   auch sonst alles träge, hilft der nächste Abschnitt.
 * **Wartezeit groß:** Die Befehle stauen sich. Entweder kam ein Schwall gleichzeitiger
-  Befehle – alle Einzellichter teilen sich eine Warteschlange, Gruppen haben eine
-  eigene –, oder die Hue Bridge hat nicht geantwortet. Im zweiten Fall stehen kurz
+  Befehle – alle Einzellichter teilen sich eine Warteschlange (bis zu drei Befehle sind
+  gleichzeitig unterwegs, je Lampe aber immer nur einer), Gruppen haben eine
+  eigene, in der ein Befehl nach dem anderen läuft –, oder die Hue Bridge hat nicht geantwortet. Im zweiten Fall stehen kurz
   davor `ECONNREFUSED`, `503` oder `timeout of 5000ms exceeded` im Log.
 
 Wenn es ein Stau ist, helfen diese Hebel:
@@ -134,10 +135,13 @@ Wenn es ein Stau ist, helfen diese Hebel:
 * Nutze `/all/0` statt vieler Einzelbefehle.
 * Fasse Lampen in der Hue-App zu Gruppen zusammen und steuere die Gruppe.
 * Verringere die Drosselung in den Einstellungen (Standard 100 ms), wenn dein
-  Netz stabil ist.
+  Netz stabil ist. Bei Lichtern ist das der Abstand zwischen zwei Starts, nicht
+  eine Pause nach der Antwort.
 
-Beachte: Für **Gruppen** lässt die Bridge höchstens einen Befehl pro Sekunde
-durch – mehr verträgt die Hue Bridge nicht. Identische Wiederholungen werden
+Beachte: Für **Gruppen** hält die Bridge mindestens **300 ms** Abstand ein. Eine
+Messung an der Hue Bridge ergab bis zu zehn Gruppenbefehle pro Sekunde ohne
+„Too Many Requests" (429); 300 ms sind dafür ein reichlicher Abstand.
+Meldet die Bridge im Dauerbetrieb doch 429, wird der Abstand wieder angehoben. Identische Wiederholungen werden
 dabei übersprungen und tauchen im Debug-Modus als `SKIP` im Log auf. Spätestens
 alle fünf Minuten geht auch ein unveränderter Befehl wieder hinaus.
 
