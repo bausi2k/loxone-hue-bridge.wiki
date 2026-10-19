@@ -18,11 +18,32 @@ Oben rechts schaltet ein Knopf zwischen **🌓 System · ☀️ Hell · 🌙 Dun
 „System" ist die Vorgabe und folgt der Einstellung deines Geräts. Die Wahl
 bleibt gespeichert.
 
-Neben dem Titel steht die laufende **Version**.
+Neben dem Titel steht die laufende **Version**. Die Kopfzeile bleibt beim Scrollen
+oben stehen.
+
+### Gruppen als Kugeln
+In der Lichter-Liste zeigt jede Gruppe (Raum oder Zone) unter ihrem Namen eine
+**Kugel je Lampe**:
+
+* **Gefüllt** = an, in der Farbe der Lampe; je heller die Lampe, desto kräftiger die Kugel.
+* **Leerer Ring** = aus.
+* **Gestrichelter Ring** = nicht erreichbar.
+
+Der Name der Lampe steht als Tooltip an der Kugel; VoiceOver liest eine
+Zusammenfassung („4 von 6 Lampen an, 1 nicht erreichbar"). Die Anzeige aktualisiert
+sich etwa alle zwei Sekunden und kostet keine zusätzlichen Abfragen an die Bridge.
+Melder im Raum zählen nicht mit, „Alle Lichter" hat keine Kugeln.
+
+### Bedienung auf dem iPhone
+Das Portal folgt den Apple Human Interface Guidelines: Tippflächen von mindestens
+44 × 44 Punkten, Bedienung per Tastatur und VoiceOver (Dialoge mit Fokusführung,
+Escape schließt), Abstand zu Notch und Home-Indikator sowie ein Kontrast von
+mindestens 4,5:1 im Hellmodus. Nach einem Update hilft ein **harter Reload**,
+falls die Seite noch alt aussieht.
 
 | Bereich | Inhalt |
 |---|---|
-| 💡 **Lichter** | Lampen und Gruppen, getrennt nach „Ein" und „Aus" |
+| 💡 **Lichter** | Lampen und Gruppen, getrennt nach „Ein" und „Aus". Bei Gruppen steht unter dem Namen eine Kugel je Lampe |
 | 📡 **Sensoren** | Kontakte, Bewegungsmelder und sonstige Fühler |
 | 🔘 **Schalter** | Taster, Dimmer und Drehringe |
 | ⚙️ **System** | Einstellungen · Wartung · Logs |
@@ -97,8 +118,8 @@ Dieser Bereich hat drei Untertabs.
 ### Einstellungen
 * **Loxone IP und UDP-Port** – wohin die Rückmeldungen gehen.
 * **Übergangszeit (Fade):** Dauer für Lichtübergänge, Standard 400 ms.
-* **Befehls-Drosselung (Queue):** Mindestabstand zwischen zwei Hue-Befehlen,
-  Standard 100 ms. Erhöhe den Wert bei „429 Rate Limit"-Fehlern.
+* **Befehls-Drosselung (Queue):** Mindestabstand zwischen dem Start zweier Hue-Befehle,
+  Standard 100 ms. Bei Gruppen gilt mindestens 300 ms. Erhöhe den Wert bei „429 Rate Limit"-Fehlern.
 * **Debug-Modus:** Ausführliches Protokoll. Für den Alltag nicht nötig.
 * **SD-Card Mode:** Schaltet die Schreibzugriffe auf `logs.db` ab. Die Logs liegen
   dann nur im Arbeitsspeicher (die letzten 500 Zeilen) und gehen beim Neustart

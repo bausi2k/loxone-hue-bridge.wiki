@@ -1,4 +1,4 @@
-# Willkommen bei loxHueBridge V2.15 👋
+# Willkommen bei loxHueBridge V2.16 👋
 
 [![Buy Me A Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://www.buymeacoffee.com/bausi2k)
 
@@ -18,7 +18,9 @@ Im Gegensatz zu Lösungen, die ständig den Status abfragen ("Polling"), nutzt d
 * 🛡️ **Backup & Restore:** Konfiguration und Mappings über die Weboberfläche sichern und zurückspielen.
 * 📡 **MQTT:** Paralleles Senden aller Statuswerte an Home Assistant, ioBroker oder Node-RED.
 * 🎛 **Hardware:** Hue Dimmer, Smart Buttons und der **Tap Dial Switch** (Drehring).
-* 🌗 **Oberfläche:** Hell- und Dunkelmodus, eine Navigationsspalte links, auf dem Handy ein Burgermenü. Diagnose und System sind in Untertabs gegliedert.
+* 🌗 **Oberfläche:** Hell- und Dunkelmodus, eine Navigationsspalte links, auf dem Handy ein Burgermenü und eine angeheftete Kopfzeile. Diagnose und System sind in Untertabs gegliedert. Die Bedienung folgt den Apple Human Interface Guidelines: große Tippflächen, Tastatur und VoiceOver, Safe Area, guter Kontrast.
+* 🔮 **Gruppen als Kugeln:** In der Lichter-Liste zeigt jede Gruppe eine Kugel je Lampe – an, aus oder nicht erreichbar.
+* ⚡ **Schnelle Szenen:** Bis zu drei Lichtbefehle gehen gleichzeitig an die Bridge, Gruppen haben nur 300 ms Abstand.
 * 🛡️ **Selbstheilung:** Ein Watchdog überwacht die Ereignisverbindung zur Hue Bridge, die MQTT-Verbindung stellt sich nach einem Abriss selbst wieder her, und ein unbrauchbar gewordener UDP-Socket wird neu aufgebaut. Siehe [Diagnose](Diagnose-Troubleshooting).
 * 🐳 **Docker:** Läuft gekapselt auf Raspberry Pi, NAS oder Linux-Server.
 
