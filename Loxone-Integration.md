@@ -72,4 +72,32 @@ Die Befehlserkennung folgt dem Muster: `hue.<dein_name>.<typ> \v`
 | **Taster** | `hue.taster.button \v` | `short_release`, `long_press` |
 
 
+### Neue Version der Bridge melden (Virtueller UDP Eingang)
+Die Bridge prüft einmal täglich, ob eine neuere stabile Version erschienen ist, und meldet das
+Ergebnis an Loxone. Das geht an denselben UDP-Port wie die Sensoren und hängt am Schalter
+**System › Einstellungen › Hinweis auf neue Versionen**. Ist er aus, kommt nichts.
+
+| Wert | Befehlserkennung | Inhalt |
+|---|---|---|
+| **Update verfügbar** | `hue.loxhuebridge.update \v` | 1 = neuere Version da, 0 = aktuell |
+| **Versionsnummer** | `hue.loxhuebridge.versionnr \v` | Hauptversion × 10000 + Nebenversion × 100 + Patch, etwa `21901` für 2.19.1 |
+| **Version als Text** | `hue.loxhuebridge.version 2.19.1` | die Nummer als Text, `0` wenn aktuell (für Logs oder Tools, die Text lesen) |
+
+So legst du es an:
+1. Einen **Virtuellen UDP Eingang** (Port wie bei den Sensoren) mit dem Befehl
+   `hue.loxhuebridge.update \v`, analog, Minimum 0, Maximum 1.
+2. Optional einen zweiten Befehl `hue.loxhuebridge.versionnr \v`, analog, Maximum 999999.
+3. Den Wert an eine **Push-Meldung** oder einen Statusbaustein hängen, zum Beispiel: Flanke
+   von 0 auf 1 → Meldung „Neue Version der loxHueBridge verfügbar".
+
+Gut zu wissen:
+* Die Bridge meldet **bei jeder Prüfung**, nicht nur bei einer Änderung. Nach einem Neustart
+  des Miniservers hat der Eingang spätestens am nächsten Tag wieder den richtigen Wert.
+* Ist die Bridge aktuell, kommen Nullen. Damit nimmt Loxone einen früheren Hinweis zurück.
+* Dieselben Werte gehen an MQTT: `<Präfix>/system/update`, `system/version` und
+  `system/versionnr`.
+* Die Smart-Import-Vorlage enthält diese Eingänge nicht, du legst sie von Hand an.
+* Der Name `loxhuebridge` ist fest und steht an der Stelle, an der sonst der Name einer Lampe
+  oder eines Tasters steht. Vergib ihn deshalb nicht selbst für ein Mapping.
+
 [Weiter geht's hier](Diagnose-Troubleshooting)
