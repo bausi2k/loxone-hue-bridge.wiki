@@ -125,6 +125,8 @@ Dieser Bereich hat drei Untertabs.
   dann nur im Arbeitsspeicher (die letzten 500 Zeilen) und gehen beim Neustart
   verloren. Sinnvoll auf einem Raspberry Pi mit SD-Karte oder bei einem langsamen
   Datenträger.
+* **Hinweis auf neue Geräte** (ab 2.17): Schaltet die einmalige Meldung unbekannter
+  Gerätemodelle in Log und Diagnose ab. Siehe [Diagnose](Diagnose-Troubleshooting).
 * **MQTT:** Broker, Port, Zugangsdaten und Prefix.
 
 ### Wartung
