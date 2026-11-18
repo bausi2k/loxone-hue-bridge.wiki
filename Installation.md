@@ -76,42 +76,31 @@ ohne Daten deiner Anlage und lässt sich unter **System › Einstellungen › Hi
 Versionen** abschalten. Die Bridge aktualisiert sich **nie selbst**: Ein Container kann sich
 nicht ohne Zugriff auf den Docker-Socket ersetzen, und den soll die Bridge nicht bekommen.
 
-**Automatisch einspielen:** Wer das nicht von Hand machen will, lässt es einen eigenen
-Container erledigen, zum Beispiel **Watchtower**. Er prüft zur eingestellten Zeit, ob das
-Image neuer ist, lädt es und startet nur die ausgewählten Container neu. Das Original
-`containrrr/watchtower` wird seit Dezember 2025 nicht mehr gepflegt und läuft mit neuen
-Docker-Versionen teils nicht mehr. Ein Fork, der dort weitermacht, ist
-`nickfedor/watchtower`. Prüfe vor dem Einsatz dessen aktuelle Dokumentation und die
-Versionsnummer.
+**Automatisch einspielen:** Wer das nicht von Hand machen will, lässt den Server zu einer
+festen Zeit dieselben Befehle ausführen wie beim Aktualisieren. Dafür braucht es kein
+zusätzliches Programm, nur einen zeitgesteuerten Auftrag.
 
-Ergänze in der `docker-compose.yml` der Bridge ein Label, damit Watchtower nur sie anfasst:
+Der Ablauf, den der Auftrag ausführt (Pfad zu deinem Bridge-Ordner anpassen):
 
-```yaml
-services:
-  loxhuebridge:
-    # ... wie oben ...
-    labels:
-      - "com.centurylinklabs.watchtower.enable=true"
+```bash
+cd /pfad/zu/loxhuebridge && docker compose pull && docker compose up -d && docker image prune -f
 ```
 
-Und lege Watchtower als zweiten Dienst in dieselbe Datei oder in ein eigenes Projekt:
+`docker compose up -d` startet die Bridge nur dann neu, wenn `pull` ein neueres Image geladen
+hat. Ist alles aktuell, passiert nichts. `docker image prune -f` räumt die nicht mehr
+gebrauchten alten Images weg.
 
-```yaml
-  watchtower:
-    image: nickfedor/watchtower
-    container_name: watchtower
-    restart: unless-stopped
-    environment:
-      - TZ=Europe/Vienna
-      # Jede Nacht um 04:00 Uhr (sechs Felder, das erste sind Sekunden)
-      - WATCHTOWER_SCHEDULE=0 0 4 * * *
-      # Nur Container mit dem Label oben
-      - WATCHTOWER_LABEL_ENABLE=true
-      # Alte Images nach dem Update entfernen
-      - WATCHTOWER_CLEANUP=true
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-```
+* **Linux und Raspberry Pi (Cron):** Mit `sudo crontab -e` ein Eintrag, der jede Nacht um 04:00
+  Uhr läuft und das Ergebnis in eine Logdatei schreibt:
+
+  ```cron
+  0 4 * * * cd /pfad/zu/loxhuebridge && docker compose pull -q && docker compose up -d && docker image prune -f >> /var/log/loxhuebridge-update.log 2>&1
+  ```
+
+* **Synology:** In der Systemsteuerung unter **Aufgabenplaner** eine neue **geplante Aufgabe ›
+  Benutzerdefiniertes Skript** anlegen, als Benutzer `root`, täglich um 04:00 Uhr, mit
+  demselben Befehl (Pfad etwa `/volume1/docker/loxhuebridge`). Unter „Aufgabeneinstellungen"
+  kannst du das Ergebnis per E-Mail schicken lassen, falls ein Update fehlschlägt.
 
 Was dabei zu beachten ist:
 
@@ -120,14 +109,11 @@ Was dabei zu beachten ist:
 * **Jede stabile Version kommt ungeprüft.** Wer das nicht will, nutzt statt `latest` einen
   festen Tag, etwa `:2.17.0`, und stellt ihn von Hand um. Der Rückweg auf die vorige Version
   geht ebenso über den Tag.
-* **Nur mit `latest`.** Der Tag `beta` ist ein interner Kanal und ändert sich oft, dafür
-  Watchtower nicht einsetzen.
-* **Docker-Socket.** Watchtower braucht Zugriff auf `/var/run/docker.sock` und damit weitreichende
-  Rechte auf dem Server. Setze es nur ein, wenn du das bewusst willst.
+* **Nur mit `latest`.** Der Tag `beta` ist ein interner Kanal und ändert sich oft. Für ihn
+  keinen automatischen Auftrag einrichten.
 * **Konfiguration bleibt erhalten.** Deine Daten liegen im Ordner `data/` und werden bei
-  einem Update nicht angefasst. Eine zweite laufende Bridge darf es auch danach nicht geben.
-* **Synology:** Watchtower läuft auch im Container Manager als eigenes Projekt, der Socket
-  liegt dort ebenfalls unter `/var/run/docker.sock`.
+  einem Update nicht angefasst. Beim Wechsel auf einen neuen Server darf der alte Container
+  danach nicht mehr laufen (siehe Hinweis „nur eine Instanz" in der README).
 
 ---
 
