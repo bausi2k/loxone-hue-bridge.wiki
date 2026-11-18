@@ -1,4 +1,4 @@
-# Willkommen bei loxHueBridge V2.16 👋
+# Willkommen bei loxHueBridge V2.17 👋
 
 [![Buy Me A Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://www.buymeacoffee.com/bausi2k)
 
