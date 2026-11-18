@@ -30,6 +30,22 @@ services:
       - ./data:/app/data
 ```
 
+> **Synology (Container Manager):** Verwende in der `docker-compose.yml` **keinen**
+> `logging`-Block mit dem Treiber `json-file`. Sonst zeigt der Container Manager im
+> Reiter „Protokoll" keine Logs mehr an. Die Bridge selbst schreibt ihr Log weiter in
+> die Datenbank (`data/logs.db`) und rotiert sie, sichtbar unter System › Logs.
+>
+> **Linux und Raspberry Pi:** Hier kannst du die Docker-Logdatei begrenzen, sonst wächst
+> sie im Dauerbetrieb unbegrenzt:
+>
+> ```yaml
+>     logging:
+>       driver: "json-file"
+>       options:
+>         max-size: "10m"
+>         max-file: "3"
+> ```
+
 > **Achtung, falls du einer älteren Anleitung folgst:** Das Image heißt
 > `ghcr.io/bausi2k/loxone-hue-bridge`, nicht `loxhuebridge`. Unter dem alten
 > Namen ist kein Image veröffentlicht.
