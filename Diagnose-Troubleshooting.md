@@ -2,7 +2,7 @@
 
 ## Der Bereich 🩺 Diagnose
 
-Er ist in drei Untertabs gegliedert.
+Er ist in vier Untertabs gegliedert: Netzwerk, Geräte, Zuverlässigkeit und (ab 2.17) Neue Geräte.
 
 ### 🌐 Netzwerk
 Verbindungsdaten der Hue Bridge und des Zigbee-Netzes:
@@ -81,6 +81,38 @@ war. Fährst du mit der Maus über die Zahl, siehst du den letzten Fehlertext.
 Was du mit diesen Zahlen anfängst, steht unter [Zuverlässigkeit](Zuverlaessigkeit).
 
 ---
+
+### 🆕 Neue Geräte (ab 2.17)
+Die Bridge führt einen Katalog bekannter Gerätemodelle. Taucht ein Modell auf, das nicht
+darin steht, wird es **einmal** gemeldet:
+
+* eine Zeile im Log (Kategorie ⚙️): `Neue Geraete erkannt: …`,
+* ein Hinweis oben in der Diagnose mit **Ansehen** und **Nicht mehr zeigen**.
+
+Danach kommt nichts mehr, auch nicht bei einem Neustart. Das Modell bleibt in der Liste
+unter **Neue Geräte**, mit Anzahl und Status (*noch nicht gemeldet*, *gemeldet*, *nicht
+melden*). Ein Zähler am Reiter nennt die Modelle, die noch nicht gemeldet sind.
+
+**Bericht erstellen** öffnet einen Dialog mit einer Vorschau. Der Bericht beschreibt das
+Modell: Hersteller, Modell, Firmware, Archetyp, die Dienste (zum Beispiel drei Lichter oder
+ein Licht mit Gradient, Entertainment-Segmente) und die Fähigkeiten (Farbe, Weißton-Bereich,
+Effekte). **Nicht enthalten** sind von dir vergebene Namen, UUIDs, MAC-Adressen, die IP der
+Bridge und aktuelle Zustandswerte.
+
+**Die Bridge sendet nichts von selbst.** Du entscheidest, wohin der Bericht geht:
+
+| Weg | Konto nötig | Hinweis |
+|---|---|---|
+| **GitHub-Issue vorbereiten** | ja | Öffnet ein vorausgefülltes Issue im [öffentlichen Repo](https://github.com/bausi2k/loxone-hue-bridge/issues). Ist der Bericht zu lang für den Link, landet er in der Zwischenablage. |
+| **Kopieren** | nein | Zum Einfügen in ein Forum oder eine Nachricht. |
+| **Als Datei** | nein | Speichert `loxhuebridge-geraet-<Modell>.json`. |
+
+Wer keine Hinweise möchte, schaltet sie unter **System › Einstellungen › Hinweis auf neue
+Geräte** ab. Dann gibt es weder Logzeile noch Hinweis; die Liste bleibt erreichbar.
+
+**Warum ist mein Gerät „neu"?** Der Katalog enthält die Modelle, die bisher dokumentiert
+wurden. „Neu" heißt nur: noch nicht dokumentiert. Das Gerät funktioniert in der Regel
+trotzdem; ein Bericht hilft, es künftig sicher zu unterstützen.
 
 ## Logs 🔍
 

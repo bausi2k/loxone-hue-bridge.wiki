@@ -19,6 +19,7 @@ Im Gegensatz zu Lösungen, die ständig den Status abfragen ("Polling"), nutzt d
 * 📡 **MQTT:** Paralleles Senden aller Statuswerte an Home Assistant, ioBroker oder Node-RED.
 * 🎛 **Hardware:** Hue Dimmer, Smart Buttons und der **Tap Dial Switch** (Drehring).
 * 🌗 **Oberfläche:** Hell- und Dunkelmodus, eine Navigationsspalte links, auf dem Handy ein Burgermenü und eine angeheftete Kopfzeile. Diagnose und System sind in Untertabs gegliedert. Die Bedienung folgt den Apple Human Interface Guidelines: große Tippflächen, Tastatur und VoiceOver, Safe Area, guter Kontrast.
+* 🆕 **Neue Geräte melden (ab 2.17):** Unbekannte Gerätemodelle werden einmal gemeldet. Ein anonymisierter Bericht lässt sich als GitHub-Issue vorbereiten oder kopieren, nichts wird automatisch gesendet. Siehe [Diagnose](Diagnose-Troubleshooting).
 * 🔮 **Gruppen als Kugeln:** In der Lichter-Liste zeigt jede Gruppe eine Kugel je Lampe – an, aus oder nicht erreichbar.
 * ⚡ **Schnelle Szenen:** Bis zu drei Lichtbefehle gehen gleichzeitig an die Bridge, Gruppen haben nur 300 ms Abstand.
 * 🛡️ **Selbstheilung:** Ein Watchdog überwacht die Ereignisverbindung zur Hue Bridge, die MQTT-Verbindung stellt sich nach einem Abriss selbst wieder her, und ein unbrauchbar gewordener UDP-Socket wird neu aufgebaut. Siehe [Diagnose](Diagnose-Troubleshooting).
