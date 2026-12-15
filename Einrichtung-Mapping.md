@@ -146,7 +146,10 @@ angezeigte Fenster.
 
 ## 5. Einstellungen je Gerät
 
-Ein Klick auf einen Eintrag in der Liste **Zugeordnet** öffnet ein Fenster mit:
+Ein Klick auf einen Eintrag in der Liste **Zugeordnet** öffnet ein Fenster mit vier
+Reitern: **Status**, **Einstellungen**, **Szenen** und **Technik** (ab 2.21). Sensoren
+und Schalter zeigen nur Status und Technik. Der zuletzt gewählte Reiter öffnet sich
+beim nächsten Mal wieder. Unter **Einstellungen** stehen:
 
 * **Loxone Sync** – meldet Statusänderungen per UDP an Loxone zurück. Nötig,
   wenn du auch über die Hue-App oder Alexa schaltest und Loxone das mitbekommen
@@ -155,8 +158,9 @@ Ein Klick auf einen Eintrag in der Liste **Zugeordnet** öffnet ein Fenster mit:
   reinen Ein/Aus-Geräten ohne Dimmfunktion ist die Option fest aktiv.
 * **Bei unzuverlässiger Übertragung** – siehe [Zuverlässigkeit](Zuverlaessigkeit).
 
-Darunter stehen der aktuelle Zustand und die technischen Daten des Geräts. Was die
-Bridge darüber hinaus weiß – Fähigkeiten, Zigbee-Angaben, Batterie, Rohdaten –,
+Unter **Szenen** werden die Stimmungs-IDs aus Loxone zugeordnet, siehe
+[Lichtstimmungen](Lichtstimmungen). **Status** zeigt den aktuellen Zustand,
+**Technik** die technischen Daten. Was die Bridge darüber hinaus weiß – Fähigkeiten, Zigbee-Angaben, Batterie, Rohdaten –,
 wird beim Öffnen nachgeladen. Dasselbe Fenster öffnet sich in der Diagnose per
 Klick auf ein Gerät; was es im Einzelnen zeigt, steht unter
 [Diagnose](Diagnose-Troubleshooting#das-detailfenster).
