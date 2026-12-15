@@ -2,5 +2,6 @@
 * [Installation](Installation)
 * [Einrichtung & Mapping](Einrichtung-Mapping)
 * [Loxone Integration](Loxone-Integration)
+* [Lichtstimmungen](Lichtstimmungen)
 * [Zuverlässigkeit](Zuverlaessigkeit)
 * [Diagnose & Fehlerbehebung](Diagnose-Troubleshooting)

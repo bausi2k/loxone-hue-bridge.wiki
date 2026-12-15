@@ -27,10 +27,11 @@ Adresse: `http://<IP-DER-BRIDGE>:8555`
 |---|---|---|
 | Ein/Aus | `/name/1` bzw. `/name/0` | Schaltet hart. |
 | Dimmen | `/name/<v>` | Werte 2-100%. |
-| Warmweiß | `/name/<v>` | Nutzt Loxone Smart Actuator Logik (z.B. `201002700`). |
+| Warmweiß | `/name/<v>` | Nutzt Loxone Smart Actuator Logik (z.B. `201002700`). 2700–6500 K werden auf den Weißbereich der Lampe gespreizt. |
 | Farbe | `/name/<v>` | Nutzt Loxone RGB Logik. |
 | **Alert (Blinken)** | `/{name}/alert` | Einmaliges "Breathe"-Blinken (ideal für Türklingel oder Alarm). |
 | **Effekt Stopp** | `/{name}/noeffect` | Stoppt den aktuell laufenden Effekt. |
+| **Stimmung** | `/{name}/id/<v>` | Ausgang M der Lichtsteuerung, siehe [Lichtstimmungen](Lichtstimmungen). |
 
 ### Effekte & Alarmierung
 Einige Lampen unterstützen persistente Effekte. Diese laufen so lange, bis sie mit `/noeffect` oder einem Aus-Befehl gestoppt werden.
